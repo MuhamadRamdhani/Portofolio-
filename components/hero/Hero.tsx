@@ -29,8 +29,7 @@ export function Hero() {
     let revert = () => {};
     import("gsap").then(({ gsap }) => {
       const ctx = gsap.context(() => {
-        gsap.from(".ln > span", { yPercent: 105, duration: 1, ease: "expo.out", stagger: 0.09 });
-        gsap.from(".eyebrow, .lede, .stats", { y: 18, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.3 });
+        // Headline reveal is pure CSS (starts at first paint); hero copy is not animated so LCP is not delayed
         root.querySelectorAll<HTMLElement>("[data-count]").forEach((b) => {
           const o = { v: 0 }, target = Number(b.dataset.count), suf = b.dataset.suffix ?? "";
           gsap.to(o, { v: target, duration: 2.6, ease: "power2.out", delay: 0.35, onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString("en-US") + suf; } });
