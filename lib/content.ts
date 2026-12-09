@@ -29,7 +29,7 @@ export type Dict = {
     axis: string[];
   };
   about: { heading: string; paragraphs: string[] };
-  story: { heading: string; milestones: Record<MilestoneKey, string>; gapNote: string; opsNote: string };
+  story: { heading: string; milestones: Record<MilestoneKey, string>; gapNote: string; opsNote: string; shot: string };
   lanes: Record<LaneSlug, LaneCopy>;
   toolbox: { heading: string; groups: { name: string; items: string[] }[] };
   credentials: {
@@ -39,8 +39,8 @@ export type Dict = {
     certs: { name: string; issuer: string; date: string; id?: string }[];
     education: string[];
   };
-  contact: { heading: string; body: string; copy: string; copied: string; production: string };
-  work: { back: string; context: string; did: string; result: string; next: string; stack: string };
+  contact: { heading: string; body: string; copy: string; copied: string; production: string; note: string };
+  work: { back: string; context: string; did: string; result: string; next: string; stack: string; read: string; commits: string; ops: string };
 };
 
 const toolboxGroups = [
@@ -89,6 +89,7 @@ export const dict: Record<Lang, Dict> = {
       },
       gapNote: "Time compressed · Feb 2025 – Dec 2025: finished my diploma",
       opsNote: "Dashed line: this work lived on servers, not in a repository.",
+      shot: "Real screenshot and live demo link go here once it's deployed. It's my own brand, so this one can be shown in full.",
     },
     lanes: {
       ticketing: {
@@ -293,6 +294,7 @@ export const dict: Record<Lang, Dict> = {
       copy: "Copy email",
       copied: "Copied",
       production: "5 systems I build or run in production",
+      note: "Graph drawn from 11 repositories; dots ≈ 12 commits. Client and product names are left out on purpose.",
     },
     work: {
       back: "← All work",
@@ -301,6 +303,9 @@ export const dict: Record<Lang, Dict> = {
       result: "Result",
       next: "What I'd do next",
       stack: "Stack",
+      read: "Read the case study →",
+      commits: "commits",
+      ops: "operations · no repository",
     },
   },
 
@@ -340,6 +345,7 @@ export const dict: Record<Lang, Dict> = {
       },
       gapNote: "Waktu dipadatkan · Feb 2025 – Des 2025: menyelesaikan diploma",
       opsNote: "Garis putus-putus: pekerjaan ini ada di server, bukan di repository.",
+      shot: "Screenshot asli dan link demo masuk di sini setelah di-deploy. Brand-nya milik saya sendiri, jadi proyek ini bisa ditampilkan penuh.",
     },
     lanes: {
       ticketing: {
@@ -544,6 +550,7 @@ export const dict: Record<Lang, Dict> = {
       copy: "Salin email",
       copied: "Tersalin",
       production: "5 sistem yang saya bangun atau jalankan di production",
+      note: "Grafik dari 11 repository; titik ≈ 12 commit. Nama klien dan produk sengaja tidak ditampilkan.",
     },
     work: {
       back: "← Semua proyek",
@@ -552,6 +559,9 @@ export const dict: Record<Lang, Dict> = {
       result: "Hasil",
       next: "Langkah berikutnya",
       stack: "Stack",
+      read: "Baca studi kasus →",
+      commits: "commit",
+      ops: "operasional · tanpa repository",
     },
   },
 };

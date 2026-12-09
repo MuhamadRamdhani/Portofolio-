@@ -100,6 +100,16 @@ export function segmentPath(o: { spineX: number; laneX: number; ya: number; yb: 
     : head + `V${yb - 28} C${laneX} ${yb - 8} ${spineX} ${yb - 18} ${spineX} ${yb}`;
 }
 
+export type StoryEntry = { kind: "lane" | "milestone"; key: string; date: string };
+
+export function orderStory(ls: Lane[] = lanes, ms: Milestone[] = milestones): StoryEntry[] {
+  const entries: StoryEntry[] = [
+    ...ms.map((m) => ({ kind: "milestone" as const, key: m.key, date: m.date })),
+    ...ls.map((l) => ({ kind: "lane" as const, key: l.slug, date: l.segs[0].start })),
+  ];
+  return entries.sort((a, b) => toTime(a.date) - toTime(b.date) || (a.kind === "milestone" ? -1 : 1));
+}
+
 export function dotTimes(lane: Lane, perDot = 12): number[] {
   const n = Math.round(lane.commits / perDot);
   const spans = lane.segs.map((s) => [toTime(s.start), toTime(s.end)] as const);
