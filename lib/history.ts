@@ -1,0 +1,116 @@
+// =============================================================================
+// GIT HISTORY — single source of truth for the Git Line visuals and the CV.
+// Values come from the real git history of each project (see spec §5.3).
+// Every 6 months: update NOW, commit counts and segments here, nothing else.
+// =============================================================================
+
+export type LaneSlug =
+  | "ticketing"
+  | "asset-saas"
+  | "company-sites"
+  | "creator-affiliate"
+  | "public-service"
+  | "certification"
+  | "payment-middleware"
+  | "coffee-store";
+
+export type Seg = { start: string; end: string | "open" };
+
+export type Lane = {
+  slug: LaneSlug;
+  color: string;
+  commits: number;
+  segs: Seg[];
+  // Operations work with no repository: drawn dashed, no commit dots
+  ops?: boolean;
+};
+
+export type MilestoneKey = "diskominfo" | "joined" | "promoted" | "hackerrank";
+export type Milestone = { key: MilestoneKey; date: string };
+
+export const NOW = "2026-12-09";
+// Small side projects that are counted in the total but not drawn as lanes
+export const EXTRA_COMMITS = 14;
+export const TIMELINE_START = "2025-12-01";
+
+export const lanes: Lane[] = [
+  {
+    slug: "ticketing",
+    color: "#6ea8ff",
+    commits: 281,
+    segs: [
+      { start: "2025-12-18", end: "2026-01-07" },
+      { start: "2026-06-10", end: "2026-08-18" },
+      { start: "2026-12-07", end: "open" },
+    ],
+  },
+  { slug: "asset-saas", color: "#ff7a59", commits: 206, segs: [{ start: "2026-03-10", end: "2026-08-04" }] },
+  { slug: "company-sites", color: "#3fc1b0", commits: 200, segs: [{ start: "2026-05-26", end: "2026-11-26" }] },
+  { slug: "creator-affiliate", color: "#58d68d", commits: 493, segs: [{ start: "2026-08-11", end: "open" }] },
+  { slug: "public-service", color: "#b48cff", commits: 566, segs: [{ start: "2026-09-15", end: "open" }] },
+  { slug: "certification", color: "#f5c451", commits: 134, segs: [{ start: "2026-10-07", end: "2026-10-23" }] },
+  { slug: "payment-middleware", color: "#9aa5b1", commits: 0, ops: true, segs: [{ start: "2026-10-28", end: "open" }] },
+  { slug: "coffee-store", color: "#ff9ec4", commits: 48, segs: [{ start: "2026-11-26", end: "2026-11-29" }] },
+];
+
+export const milestones: Milestone[] = [
+  { key: "diskominfo", date: "2024-09-01" },
+  { key: "joined", date: "2025-12-18" },
+  { key: "promoted", date: "2026-07-01" },
+  { key: "hackerrank", date: "2026-11-24" },
+];
+
+// Dates are handled in UTC so the timeline is identical in every timezone
+export function toTime(iso: string | "open"): number {
+  return Date.parse((iso === "open" ? NOW : iso) + "T00:00:00Z");
+}
+
+export function commitTotal(ls: Lane[] = lanes): number {
+  return ls.reduce((sum, l) => sum + l.commits, 0) + EXTRA_COMMITS;
+}
+
+export function displayTotal(n: number): string {
+  return (Math.floor(n / 100) * 100).toLocaleString("en-US") + "+";
+}
+
+export function timelineRange(ls: Lane[] = lanes): { t0: number; t1: number } {
+  const latest = Math.max(toTime(NOW), ...ls.flatMap((l) => l.segs.map((s) => toTime(s.end))));
+  const d = new Date(latest);
+  return { t0: toTime(TIMELINE_START), t1: Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) };
+}
+
+export function makeYOf(anchors: { t: number; y: number }[], bottom: number): (t: number) => number {
+  const a = [...anchors].sort((p, q) => p.t - q.t);
+  return (t) => {
+    if (t <= a[0].t) return a[0].y;
+    for (let k = 0; k < a.length - 1; k++) {
+      const A = a[k], B = a[k + 1];
+      if (t <= B.t) return A.y + (B.y - A.y) * ((t - A.t) / Math.max(1, B.t - A.t));
+    }
+    return bottom;
+  };
+}
+
+export function segmentPath(o: { spineX: number; laneX: number; ya: number; yb: number; open: boolean; bottom: number }): string {
+  const { spineX, laneX, ya, open, bottom } = o;
+  const yb = Math.max(o.yb, ya + 70);
+  const head = `M${spineX} ${ya} C${spineX} ${ya + 18} ${laneX} ${ya + 8} ${laneX} ${ya + 28} `;
+  return open
+    ? head + `V${bottom}`
+    : head + `V${yb - 28} C${laneX} ${yb - 8} ${spineX} ${yb - 18} ${spineX} ${yb}`;
+}
+
+export function dotTimes(lane: Lane, perDot = 12): number[] {
+  const n = Math.round(lane.commits / perDot);
+  const spans = lane.segs.map((s) => [toTime(s.start), toTime(s.end)] as const);
+  const total = spans.reduce((sum, [a, b]) => sum + (b - a), 0);
+  const out: number[] = [];
+  for (let k = 0; k < n; k++) {
+    let t = ((k + 0.5) / n) * total;
+    for (const [a, b] of spans) {
+      if (t <= b - a) { out.push(a + t); break; }
+      t -= b - a;
+    }
+  }
+  return out;
+}
