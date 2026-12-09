@@ -1,0 +1,91 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/LanguageProvider";
+import { commitTotal, displayTotal, lanes } from "@/lib/history";
+import { Year3D } from "@/components/hero/Year3D";
+import { YearPoster } from "@/components/hero/YearPoster";
+
+const TOTAL = commitTotal();
+
+// Lane hover is shared with the story graph through a window event
+export const LANE_HOVER = "lane-hover";
+
+export function Hero() {
+  const { t } = useLang();
+  const [hover, setHover] = useState(-1);
+  const [ready, setReady] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const onReady = useCallback(() => setReady(true), []);
+
+  const hoverLane = (i: number) => {
+    setHover(i);
+    window.dispatchEvent(new CustomEvent(LANE_HOVER, { detail: i }));
+  };
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let revert = () => {};
+    import("gsap").then(({ gsap }) => {
+      const ctx = gsap.context(() => {
+        gsap.from(".ln > span", { yPercent: 105, duration: 1, ease: "expo.out", stagger: 0.09 });
+        gsap.from(".eyebrow, .lede, .stats", { y: 18, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.3 });
+        root.querySelectorAll<HTMLElement>("[data-count]").forEach((b) => {
+          const o = { v: 0 }, target = Number(b.dataset.count), suf = b.dataset.suffix ?? "";
+          gsap.to(o, { v: target, duration: 2.6, ease: "power2.out", delay: 0.35, onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString("en-US") + suf; } });
+        });
+      }, root);
+      revert = () => ctx.revert();
+    });
+    return () => revert();
+  }, []);
+
+  const total = displayTotal(TOTAL);
+  const floor = Number(total.replace(/\D/g, ""));
+  return (
+    <section className="hero gut" ref={rootRef}>
+      <div className="inner">
+        <div>
+          <p className="eyebrow"><b>●</b> {t.hero.eyebrow}</p>
+          <h1>
+            <span className="ln"><span>{t.hero.lines[0].replace("{total}", total)}</span></span>
+            <span className="ln"><span className="soft">{t.hero.lines[1]}</span></span>
+            <span className="ln"><span className="soft">{t.hero.lines[2]}</span></span>
+          </h1>
+          <p className="lede"><b>Muhamad Ramdhani.</b> {t.hero.lede}</p>
+          <div className="stats lbl">
+            <div><b data-count={floor} data-suffix="+">{total}</b>{t.hero.stats.commits}</div>
+            <div><b data-count={lanes.length}>{lanes.length}</b>{t.hero.stats.branches}</div>
+            <div><b data-count={12}>12</b>{t.hero.stats.months}</div>
+          </div>
+        </div>
+        <div className="stage">
+          <div className={`year${ready ? " ready" : ""}`}>
+            <YearPoster />
+            <Year3D hover={hover} onReady={onReady} />
+          </div>
+          <div className="axis" aria-hidden="true">{t.hero.axis.map((a) => <span key={a}>{a}</span>)}</div>
+          <ul className="legend" onMouseLeave={() => hoverLane(-1)}>
+            {lanes.map((l, i) => (
+              <li key={l.slug}>
+                <button
+                  type="button"
+                  className={hover === i ? "on" : undefined}
+                  style={{ ["--c" as string]: l.color }}
+                  onMouseEnter={() => hoverLane(i)}
+                  onFocus={() => hoverLane(i)}
+                  onBlur={() => hoverLane(-1)}
+                  onClick={() => document.getElementById(`work-${l.slug}`)?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  <i style={{ background: l.color }} />
+                  {t.lanes[l.slug].branch}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
