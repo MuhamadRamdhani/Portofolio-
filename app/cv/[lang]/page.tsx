@@ -22,7 +22,7 @@ export default function CvPage({ params }: { params: { lang: string } }) {
       <header>
         <h1>{h.name}</h1>
         <p className="role">{h.role} · {h.location}</p>
-        <p className="contact">{h.email} · {h.phone} · {h.linkedin} · {h.github} · {h.portfolio}</p>
+        <p className="contact">{h.email}<span data-phone /> · {h.linkedin} · {h.github} · {h.portfolio}</p>
       </header>
       <section><h2>{tSummary}</h2><p>{d.summary}</p></section>
       <section>

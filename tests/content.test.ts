@@ -61,6 +61,11 @@ describe("bilingual content", () => {
     expect(socials.github).toBe("https://github.com/MuhamadRamdhani");
   });
 
+  test("creator platform does not imply automated payouts", () => {
+    expect(dict.en.lanes["creator-affiliate"].facts.map((f) => f[0])).not.toContain("Payouts");
+    expect(dict.id.lanes["creator-affiliate"].facts.map((f) => f[0])).not.toContain("Pembayaran");
+  });
+
   test("production wording", () => {
     expect(dict.en.contact.production).toBe("5 systems I build or run in production");
   });

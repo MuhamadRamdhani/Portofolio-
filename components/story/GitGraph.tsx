@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { LANE_HOVER } from "@/components/hero/Hero";
-import { dotTimes, lanes, makeYOf, segmentPath, toTime } from "@/lib/history";
+import { dotTimes, lanes, makeYOf, milestones, monthTicks, segmentPath, timelineRange, toTime } from "@/lib/history";
 
-const AXIS_START = "2024-08-01";
-const DISKOMINFO_END = "2025-02-28";
-const JOINED = "2025-12-18";
+// The compressed gap runs from the end of the first period milestone to the next milestone
+const first = milestones[0];
+const AXIS_START = toTime(first.date) - 31 * 864e5;
+const GAP_FROM = toTime(first.end ?? first.date);
+const GAP_TO = toTime(milestones[1].date);
 
 // Vertical commit graph: anchored to each section's top, revealed down to the reading line
 export function GitGraph({ listRef }: { listRef: RefObject<HTMLDivElement> }) {
@@ -24,15 +26,15 @@ export function GitGraph({ listRef }: { listRef: RefObject<HTMLDivElement> }) {
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       const narrow = W < 120, spineX = 12, gap = narrow ? 9 : 14, laneX = (i: number) => 30 + i * gap;
       const items = Array.from(list.children) as HTMLElement[];
-      const anchors = [{ t: toTime(AXIS_START), y: 0 }, ...items.map((el) => ({ t: toTime(el.dataset.start!), y: el.offsetTop + 30 }))];
+      const anchors = [{ t: AXIS_START, y: 0 }, ...items.map((el) => ({ t: toTime(el.dataset.start!), y: el.offsetTop + 30 }))];
       const yOf = makeYOf(anchors, H);
-      const yGapA = yOf(toTime(DISKOMINFO_END)), yGapB = yOf(toTime(JOINED));
+      const yGapA = yOf(GAP_FROM), yGapB = yOf(GAP_TO);
       let o = `<defs><clipPath id="rv"><rect x="-20" y="0" width="${W + 40}" height="${Math.max(0, Math.min(H, reveal))}"/></clipPath></defs><g clip-path="url(#rv)">`;
       o += `<path d="M${spineX} 0 V${yGapA}" stroke="var(--spine)" stroke-width="2" fill="none"/>`;
       o += `<path d="M${spineX} ${yGapA} V${yGapB}" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`;
       o += `<path d="M${spineX} ${yGapB} V${H}" stroke="var(--spine)" stroke-width="2" fill="none"/>`;
-      for (let m = 0; m <= 12; m++) {
-        const y = yOf(Date.UTC(2025, 11 + m, 1));
+      for (const tick of monthTicks(timelineRange())) {
+        const y = yOf(tick);
         o += `<path d="M${spineX - 4} ${y} h8" stroke="var(--ink3)" stroke-width="1"/>`;
       }
       lanes.forEach((l, i) => {

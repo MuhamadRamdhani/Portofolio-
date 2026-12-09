@@ -1,7 +1,9 @@
 // =============================================================================
 // GIT HISTORY — single source of truth for the Git Line visuals and the CV.
 // Values come from the real git history of each project (see spec §5.3).
-// Every 6 months: update NOW, commit counts and segments here, nothing else.
+// Every 6 months: update NOW, commit counts and segments here. Axis, ticks and the
+// months stat derive from this file; the words "twelve months" in lib/content.ts are
+// copy and must be edited by hand if the span changes.
 // =============================================================================
 
 export type LaneSlug =
@@ -26,7 +28,8 @@ export type Lane = {
 };
 
 export type MilestoneKey = "diskominfo" | "joined" | "promoted" | "hackerrank";
-export type Milestone = { key: MilestoneKey; date: string };
+// `end` marks a milestone that covers a period (drawn as the compressed gap)
+export type Milestone = { key: MilestoneKey; date: string; end?: string };
 
 export const NOW = "2026-12-09";
 // Small side projects that are counted in the total but not drawn as lanes
@@ -54,7 +57,7 @@ export const lanes: Lane[] = [
 ];
 
 export const milestones: Milestone[] = [
-  { key: "diskominfo", date: "2024-09-01" },
+  { key: "diskominfo", date: "2024-09-01", end: "2025-02-28" },
   { key: "joined", date: "2025-12-18" },
   { key: "promoted", date: "2026-07-01" },
   { key: "hackerrank", date: "2026-11-24" },
@@ -77,6 +80,39 @@ export function timelineRange(ls: Lane[] = lanes): { t0: number; t1: number } {
   const latest = Math.max(toTime(NOW), ...ls.flatMap((l) => l.segs.map((s) => toTime(s.end))));
   const d = new Date(latest);
   return { t0: toTime(TIMELINE_START), t1: Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) };
+}
+
+// First day of every month from t0 to t1, inclusive
+export function monthTicks(range: { t0: number; t1: number }): number[] {
+  const out: number[] = [];
+  const d = new Date(range.t0);
+  for (let m = 0; ; m++) {
+    const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, 1);
+    if (t > range.t1) return out;
+    out.push(t);
+  }
+}
+
+const MONTHS: Record<"en" | "id", string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+};
+
+// Quarterly labels for the hero axis; first and last carry the year
+export function axisLabels(range: { t0: number; t1: number }, lang: "en" | "id"): string[] {
+  const ticks = monthTicks(range);
+  const picks = ticks.filter((_, i) => i % 3 === 0);
+  if (picks[picks.length - 1] !== ticks[ticks.length - 1]) picks.push(ticks[ticks.length - 1]);
+  return picks.map((t, i) => {
+    const d = new Date(t), name = MONTHS[lang][d.getUTCMonth()];
+    return i === 0 || i === picks.length - 1 ? `${name} '${String(d.getUTCFullYear()).slice(2)}` : name;
+  });
+}
+
+// Whole months from the first branch to NOW
+export function activeMonths(ls: Lane[] = lanes): number {
+  const first = Math.min(...ls.flatMap((l) => l.segs.map((s) => toTime(s.start))));
+  return Math.round((toTime(NOW) - first) / (30.44 * 864e5));
 }
 
 export function makeYOf(anchors: { t: number; y: number }[], bottom: number): (t: number) => number {

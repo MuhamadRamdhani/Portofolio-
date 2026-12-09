@@ -277,7 +277,7 @@
 
 **Files:**
 - Create:
-  - `lib/cv.ts` (CV-only data: `phone: "+62 857-6146-4821"`, organisation lines, languages; the honesty lint does NOT scan this file)
+  - `lib/cv.ts` (CV-only data: organisation lines, languages; the phone is injected at export time from the untracked CV_PHONE value)
   - `app/cv/[lang]/page.tsx` (print layout: one column, system serif/sans, A4 margins 14 mm, sections in spec §7 order; `robots: noindex`)
   - `app/cv/[lang]/cv.css`
   - `scripts/export-cv.mjs` (runs `next start` on port 3100, or uses `CV_BASE_URL`; Playwright chromium `page.pdf({ format: "A4", printBackground: false })` for `en` and `id` → `public/cv-muhamad-ramdhani-en.pdf` / `-id.pdf`; fails if any PDF has more than 2 pages, counted from `/Type /Page\b` occurrences)

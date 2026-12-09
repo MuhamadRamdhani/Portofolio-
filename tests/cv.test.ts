@@ -24,13 +24,11 @@ describe("CV content", () => {
     expect(cv("en").projects.length).toBeLessThanOrEqual(4);
   });
 
-  test("CV carries the phone number but nothing else that is banned", () => {
+  test("CV source carries no phone number and nothing else that is banned", () => {
     for (const lang of ["en", "id"] as const) {
       const data = cv(lang);
-      expect(data.header.phone).toBe("+62 857-6146-4821");
-      const { phone: _phone, ...rest } = data.header;
-      const all = strings({ ...data, header: rest });
-      for (const s of all) for (const b of BANNED) expect(s, `"${s}" matches ${b}`).not.toMatch(b);
+      expect(data.header).not.toHaveProperty("phone");
+      for (const s of strings(data)) for (const b of BANNED) expect(s, `"${s}" matches ${b}`).not.toMatch(b);
     }
   });
 

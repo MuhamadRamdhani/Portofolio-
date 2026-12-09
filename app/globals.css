@@ -4,7 +4,7 @@
 
 /* Git Line design tokens (spec §5.4). Dark only, by design. */
 :root {
-  --bg: #0f1114; --bg2: #15181c; --ink: #e9ebee; --ink2: #a6adb7; --ink3: #6c7480; --rule: rgba(233,235,238,.10);
+  --bg: #0f1114; --bg2: #15181c; --ink: #e9ebee; --ink2: #a6adb7; --ink3: #7f8792; --rule: rgba(233,235,238,.10);
   --spine: #e9ebee;
   --l0: #6ea8ff; --l1: #ff7a59; --l2: #3fc1b0; --l3: #58d68d; --l4: #b48cff; --l5: #f5c451; --l6: #9aa5b1; --l7: #ff9ec4;
   --display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
@@ -29,6 +29,10 @@ a { color: inherit; }
 .chip { all: unset; cursor: pointer; font: 500 11.5px/1 var(--mono); font-variation-settings: "wdth" 85; color: var(--ink); border: 1px solid var(--rule); padding: 9px 12px; border-radius: 999px; transition: border-color .2s ease; }
 .chip.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .chip:not(.pri):hover { border-color: var(--ink2); } }
+/* `all: unset` above wipes the global focus style, so chips and legend pills restate it */
+.chip:focus-visible, .legend button:focus-visible { outline: 2px solid var(--l0); outline-offset: 3px; }
+/* A saved Indonesian preference hides the page until the provider applies it (no English flash) */
+html.lang-pending .top, html.lang-pending main { visibility: hidden; }
 @media (max-width: 600px) { .cmd { display: none; } .top .inner { justify-content: space-between; } }
 
 /* hero */

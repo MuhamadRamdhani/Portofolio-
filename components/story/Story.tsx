@@ -46,7 +46,6 @@ export function Story() {
                     <h3>{c.title}</h3>
                     <p className="one">{c.one}</p>
                     {l.ops && <p className="opsnote">{t.story.opsNote}</p>}
-                    {l.slug === "coffee-store" && <div className="shot">{t.story.shot}</div>}
                   </div>
                   <ul className="f">
                     {c.facts.map(([k, v]) => <li key={k}><span>{k}</span>{v}</li>)}

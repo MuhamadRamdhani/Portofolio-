@@ -1,6 +1,7 @@
 // =============================================================================
 // CV DATA — rendered by /cv/[lang] and printed to PDF by scripts/export-cv.mjs.
-// The phone number lives here only (never on the public site).
+// The phone number is NOT stored here: scripts/export-cv.mjs injects it from the
+// untracked CV_PHONE value (.env.local) at print time, so it never reaches the site or the repo.
 // =============================================================================
 
 import { dict, type Lang } from "@/lib/content";
@@ -100,7 +101,6 @@ export function cv(lang: Lang) {
       role: c.role,
       location: c.location,
       email: contact.email,
-      phone: "+62 857-6146-4821",
       linkedin: socials.linkedin.replace("https://www.", ""),
       github: socials.github.replace("https://", ""),
       portfolio: site.url.replace("https://", ""),

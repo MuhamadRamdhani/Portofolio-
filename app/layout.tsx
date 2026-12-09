@@ -11,6 +11,10 @@ const mono = Martian_Mono({ subsets: ["latin"], weight: "variable", axes: ["wdth
 
 const { title, description } = dict.en.meta;
 
+// Runs before first paint: a saved Indonesian preference sets <html lang> and hides
+// the page until LanguageProvider has rendered Indonesian
+const LANG_BOOT = `try{if(localStorage.getItem("lang")==="id"){var d=document.documentElement;d.lang="id";d.classList.add("lang-pending")}}catch(e){}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s · Muhamad Ramdhani" },
@@ -29,7 +33,10 @@ export const viewport: Viewport = { themeColor: "#0f1114", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
         <LanguageProvider>{children}</LanguageProvider>

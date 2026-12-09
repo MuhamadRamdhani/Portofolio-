@@ -2,17 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { commitTotal, displayTotal, lanes } from "@/lib/history";
+import { activeMonths, axisLabels, commitTotal, displayTotal, lanes, timelineRange } from "@/lib/history";
 import { Year3D } from "@/components/hero/Year3D";
 import { YearPoster } from "@/components/hero/YearPoster";
 
 const TOTAL = commitTotal();
+const MONTHS = activeMonths();
+const RANGE = timelineRange();
 
 // Lane hover is shared with the story graph through a window event
 export const LANE_HOVER = "lane-hover";
 
 export function Hero() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [hover, setHover] = useState(-1);
   const [ready, setReady] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -56,7 +58,7 @@ export function Hero() {
           <div className="stats lbl">
             <div><b data-count={floor} data-suffix="+">{total}</b>{t.hero.stats.commits}</div>
             <div><b data-count={lanes.length}>{lanes.length}</b>{t.hero.stats.branches}</div>
-            <div><b data-count={12}>12</b>{t.hero.stats.months}</div>
+            <div><b data-count={MONTHS}>{MONTHS}</b>{t.hero.stats.months}</div>
           </div>
         </div>
         <div className="stage">
@@ -64,7 +66,7 @@ export function Hero() {
             <YearPoster />
             <Year3D hover={hover} onReady={onReady} />
           </div>
-          <div className="axis" aria-hidden="true">{t.hero.axis.map((a) => <span key={a}>{a}</span>)}</div>
+          <div className="axis" aria-hidden="true">{axisLabels(RANGE, lang).map((a) => <span key={a}>{a}</span>)}</div>
           <ul className="legend" onMouseLeave={() => hoverLane(-1)}>
             {lanes.map((l, i) => (
               <li key={l.slug}>

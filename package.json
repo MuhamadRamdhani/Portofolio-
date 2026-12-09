@@ -9,7 +9,7 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "cv": "node scripts/export-cv.mjs"
+    "cv": "next build && node scripts/export-cv.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

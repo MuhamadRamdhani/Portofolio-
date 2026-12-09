@@ -85,3 +85,27 @@ describe("geometry", () => {
     expect(dotTimes(lanes.find((x) => x.ops)!)).toEqual([]);
   });
 });
+
+describe("timeline is derived from data (6-month update)", () => {
+  test("monthTicks covers every month from t0 to t1", async () => {
+    const { monthTicks } = await import("@/lib/history");
+    const ticks = monthTicks(timelineRange());
+    expect(ticks).toHaveLength(13);
+    expect(iso(ticks[0])).toBe("2025-12-01");
+    expect(iso(ticks[12])).toBe("2026-12-01");
+  });
+
+  test("axisLabels are quarterly with the year on both ends", async () => {
+    const { axisLabels } = await import("@/lib/history");
+    expect(axisLabels(timelineRange(), "en")).toEqual(["Dec '25", "Mar", "Jun", "Sep", "Dec '26"]);
+    expect(axisLabels(timelineRange(), "id")).toEqual(["Des '25", "Mar", "Jun", "Sep", "Des '26"]);
+    const later: Lane[] = [...lanes, { slug: "coffee-store", color: "#fff", commits: 1, segs: [{ start: "2027-03-01", end: "2027-05-20" }] }];
+    const labels = axisLabels(timelineRange(later), "en");
+    expect(labels[labels.length - 1]).toBe("May '27");
+  });
+
+  test("activeMonths counts from the first branch to NOW", async () => {
+    const { activeMonths } = await import("@/lib/history");
+    expect(activeMonths()).toBe(12);
+  });
+});

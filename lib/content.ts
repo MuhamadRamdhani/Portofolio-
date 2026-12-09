@@ -26,10 +26,9 @@ export type Dict = {
     lines: [string, string, string];
     lede: string;
     stats: { commits: string; branches: string; months: string };
-    axis: string[];
   };
   about: { heading: string; paragraphs: string[] };
-  story: { heading: string; milestones: Record<MilestoneKey, string>; gapNote: string; opsNote: string; shot: string };
+  story: { heading: string; milestones: Record<MilestoneKey, string>; gapNote: string; opsNote: string };
   lanes: Record<LaneSlug, LaneCopy>;
   toolbox: { heading: string; groups: { name: string; items: string[] }[] };
   credentials: {
@@ -69,7 +68,6 @@ export const dict: Record<Lang, Dict> = {
       lede:
         "I build web platforms and run them in production. The shape on the right is my last twelve months of work, drawn from the git history of every project.",
       stats: { commits: "commits", branches: "branches", months: "months" },
-      axis: ["Dec '25", "Mar", "Jun", "Sep", "Dec '26"],
     },
     about: {
       heading: "About",
@@ -89,7 +87,6 @@ export const dict: Record<Lang, Dict> = {
       },
       gapNote: "Time compressed · Feb 2025 – Dec 2025: finished my diploma",
       opsNote: "Dashed line: this work lived on servers, not in a repository.",
-      shot: "Real screenshot and live demo link go here once it's deployed. It's my own brand, so this one can be shown in full.",
     },
     lanes: {
       ticketing: {
@@ -165,7 +162,7 @@ export const dict: Record<Lang, Dict> = {
         branch: "feat/creator-affiliate",
         status: "Live",
         one: "Brands fund campaigns, creators post clips and get paid per view. TikTok and Instagram are connected end to end.",
-        facts: [["Integrations", "TikTok & Instagram APIs"], ["Payouts", "Automated pay-per-view commissions"], ["Scale", "39 pages · 32 data models"]],
+        facts: [["Integrations", "TikTok & Instagram APIs"], ["Commissions", "Automated pay-per-view commissions"], ["Scale", "39 pages · 32 data models"]],
         stack: "Fastify · Prisma · PostgreSQL · Next.js · Docker",
         detail: {
           context:
@@ -325,7 +322,6 @@ export const dict: Record<Lang, Dict> = {
       lede:
         "Saya membangun platform web dan menjalankannya di production. Bentuk di samping adalah dua belas bulan kerja saya, digambar dari riwayat git setiap proyek.",
       stats: { commits: "commit", branches: "branch", months: "bulan" },
-      axis: ["Des '25", "Mar", "Jun", "Sep", "Des '26"],
     },
     about: {
       heading: "Tentang",
@@ -345,7 +341,6 @@ export const dict: Record<Lang, Dict> = {
       },
       gapNote: "Waktu dipadatkan · Feb 2025 – Des 2025: menyelesaikan diploma",
       opsNote: "Garis putus-putus: pekerjaan ini ada di server, bukan di repository.",
-      shot: "Screenshot asli dan link demo masuk di sini setelah di-deploy. Brand-nya milik saya sendiri, jadi proyek ini bisa ditampilkan penuh.",
     },
     lanes: {
       ticketing: {
@@ -421,7 +416,7 @@ export const dict: Record<Lang, Dict> = {
         branch: "feat/creator-affiliate",
         status: "Live",
         one: "Brand mendanai kampanye, kreator memposting klip dan dibayar per view. TikTok dan Instagram terhubung dari ujung ke ujung.",
-        facts: [["Integrasi", "API TikTok & Instagram"], ["Pembayaran", "Komisi per view otomatis"], ["Skala", "39 halaman · 32 model data"]],
+        facts: [["Integrasi", "API TikTok & Instagram"], ["Komisi", "Komisi per view otomatis"], ["Skala", "39 halaman · 32 model data"]],
         stack: "Fastify · Prisma · PostgreSQL · Next.js · Docker",
         detail: {
           context:

@@ -79,3 +79,33 @@ test("hero copy is never fully transparent while it animates in (LCP)", async ({
   });
   expect(min).toBeGreaterThan(0);
 });
+
+test("saved Indonesian never flashes English first", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("lang", "id"));
+  await page.goto("/", { waitUntil: "commit" });
+  await page.waitForSelector("#about h2", { state: "attached" });
+  const state = await page.evaluate(() => {
+    const h = document.querySelector("#about h2")!;
+    return { text: h.textContent, hidden: getComputedStyle(h).visibility === "hidden" };
+  });
+  expect(state.hidden || state.text === "Tentang").toBe(true);
+  await expect(page.locator("#about h2")).toHaveText("Tentang");
+  await expect(page.locator("#about h2")).toBeVisible();
+});
+
+test("language toggle shows a visible keyboard focus ring", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("lang-toggle").focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  const outline = await page.getByTestId("lang-toggle").evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).not.toBe("none");
+});
+
+test("public pages never show the phone number or placeholder copy", async ({ request }) => {
+  for (const path of ["/", "/cv/en", "/cv/id", "/work/coffee-store"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).not.toContain("857");
+    expect(html, path).not.toMatch(/go here once it's deployed|masuk di sini setelah di-deploy/);
+  }
+});
