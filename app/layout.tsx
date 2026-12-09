@@ -3,6 +3,7 @@ import { Martian_Mono, Schibsted_Grotesk } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { dict } from "@/lib/content";
 import { site } from "@/lib/data";
+import { personJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700", "900"], variable: "--font-display" });
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

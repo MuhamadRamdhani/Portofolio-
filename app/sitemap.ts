@@ -1,15 +1,11 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/data";
+import { workParams } from "@/lib/work";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ramdhani.dev";
-
-// Single-page site — one canonical URL. lastModified is intentionally omitted
-// so the build stays deterministic (no Date.now() at build time).
+// Home plus one entry per case study. lastModified is omitted so the build stays deterministic.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: site.url, changeFrequency: "monthly", priority: 1 },
+    ...workParams().map(({ slug }) => ({ url: `${site.url}/work/${slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }
