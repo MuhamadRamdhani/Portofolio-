@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { dict, type Dict, type Lang } from "@/lib/content";
 
 type LanguageContextValue = {
@@ -21,24 +15,26 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "lang";
 
-// Provides the current language + translated copy to the whole app, and
-// persists the choice in localStorage (mirrors the next-themes pattern).
+// Server and first client render use English so hydration matches; a saved
+// preference is applied after mount.
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Server + first client render both use "id" so hydration matches; a saved
-  // preference is applied in the effect below, after mount.
-  const [lang, setLang] = useState<Lang>("id");
+  const [lang, setLang] = useState<Lang>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "id" || saved === "en") setLang(saved);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "id" || saved === "en") setLang(saved);
+    } catch {}
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {}
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const toggle = () => setLang((prev) => (prev === "id" ? "en" : "id"));
+  const toggle = () => setLang((prev) => (prev === "en" ? "id" : "en"));
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggle, t: dict[lang] }}>

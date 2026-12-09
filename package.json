@@ -12,13 +12,10 @@
     "cv": "node scripts/export-cv.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.42.2",
     "gsap": "^3.15.1",
     "next": "^14.2.35",
-    "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.2.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
