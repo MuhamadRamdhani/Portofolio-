@@ -2,12 +2,9 @@ import { describe, expect, test } from "vitest";
 import { dict } from "@/lib/content";
 import { contact, site, socials } from "@/lib/data";
 import { lanes } from "@/lib/history";
+import { BANNED } from "./banned";
 
-export const BANNED: RegExp[] = [
-  /\bROSA\b/, /klipflow/i, /kosalla/i, /\bITAM\b/, /bi-?fast/i, /superset/i, /konekin/i, /\bPOTT\b/, /promokan/i,
-  /\bCCBI\b/, /\bKLH\b/, /kemenlh/i, /eprisi/i, /neuroncdc/i, /vivantech/i, /viriyadb\.com/i,
-  /disaster.?recovery/i, /\bDR\b/, /open to freelance/i, /available for work/i, /tersedia untuk bekerja/i, /\bsolo\b/i, /857/,
-];
+
 
 const strings = (o: unknown): string[] =>
   typeof o === "string" ? [o]
