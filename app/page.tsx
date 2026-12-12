@@ -1,27 +1,25 @@
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
-import { Projects } from "@/components/Projects";
-import { TechStack } from "@/components/TechStack";
-import { Contact } from "@/components/Contact";
+import { TopBar } from "@/components/TopBar";
+import { Hero } from "@/components/hero/Hero";
+import { About } from "@/components/sections/About";
+import { Story } from "@/components/story/Story";
+import { Toolbox } from "@/components/sections/Toolbox";
+import { Credentials } from "@/components/sections/Credentials";
+import { Contact } from "@/components/sections/Contact";
+import { Reveal } from "@/components/motion/Reveal";
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <Navbar />
-      <main className="mx-auto max-w-3xl px-6">
+      <TopBar />
+      <main>
         <Hero />
-        <Stats />
         <About />
-        <Experience />
-        <Projects />
-        <TechStack />
+        <Story />
+        <Toolbox />
+        <Credentials />
         <Contact />
       </main>
+      <Reveal />
     </>
   );
 }

@@ -1,113 +1,32 @@
 import { ImageResponse } from "next/og";
+import { commitTotal, displayTotal, lanes } from "@/lib/history";
 
-// Dynamically-generated social preview card (shown on WhatsApp, LinkedIn, X…).
-// Next.js wires this up as og:image automatically — no manual <meta> needed.
-export const runtime = "edge";
-export const alt = "Muhamad Ramdhani — Full-Stack Developer";
+// Social preview card in the Git Line style: a spine with each project branching off it
+export const alt = "Muhamad Ramdhani · Full-Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const ACCENT = "#5DCAA5";
-const INK = "#1a1a1a";
+// Edge runtime: static prerender of ImageResponse fails on Windows builds (Invalid URL)
+export const runtime = "edge";
 
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: INK,
-          color: "#f5f5f5",
-          fontFamily: "sans-serif",
-          position: "relative",
-        }}
-      >
-        {/* Accent glow in the corner */}
-        <div
-          style={{
-            position: "absolute",
-            top: -160,
-            right: -120,
-            width: 480,
-            height: 480,
-            borderRadius: "50%",
-            background: ACCENT,
-            opacity: 0.22,
-            filter: "blur(120px)",
-          }}
-        />
-
-        {/* Availability pill */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-            fontSize: 24,
-            color: "#a3a3a3",
-            border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: 999,
-            padding: "10px 22px",
-            alignSelf: "flex-start",
-          }}
-        >
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: "50%",
-              background: ACCENT,
-            }}
-          />
-          available for work
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "64px 72px", background: "#0f1114", color: "#e9ebee", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", fontSize: 24, color: "#6c7480" }}>~/ramdhani $ git log --graph --all</div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 40 }}>
+          <div style={{ display: "flex", fontSize: 92, fontWeight: 800, letterSpacing: -3 }}>{displayTotal(commitTotal())} commits.</div>
+          <div style={{ display: "flex", fontSize: 40, marginTop: 12, color: "#a6adb7" }}>Muhamad Ramdhani · Full-Stack Developer</div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            fontSize: 76,
-            fontWeight: 800,
-            marginTop: 40,
-            letterSpacing: -2,
-          }}
-        >
-          Muhamad&nbsp;<span style={{ color: ACCENT }}>Ramdhani</span>
-        </div>
-
-        <div style={{ display: "flex", fontSize: 40, marginTop: 12, color: "#d4d4d4" }}>
-          Full-Stack Developer
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            fontSize: 28,
-            marginTop: 28,
-            color: "#a3a3a3",
-            maxWidth: 900,
-          }}
-        >
-          Enterprise-scale web apps with Next.js, Node.js & Laravel.
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            fontSize: 26,
-            marginTop: "auto",
-            color: ACCENT,
-            fontWeight: 600,
-          }}
-        >
-          ramdhani.dev
+        <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", gap: 10 }}>
+          {lanes.map((l, i) => (
+            <div key={l.slug} style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ width: 40 + i * 70, height: 2, background: "#e9ebee" }} />
+              <div style={{ width: 1060 - i * 70 - 40 - 40, height: 6, borderRadius: 3, background: l.color, opacity: l.ops ? 0.55 : 1 }} />
+            </div>
+          ))}
         </div>
       </div>
     ),
-    { ...size }
+    { ...size },
   );
 }

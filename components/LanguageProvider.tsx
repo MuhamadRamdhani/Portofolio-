@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { dict, type Dict, type Lang } from "@/lib/content";
 
 type LanguageContextValue = {
@@ -21,24 +15,38 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "lang";
 
-// Provides the current language + translated copy to the whole app, and
-// persists the choice in localStorage (mirrors the next-themes pattern).
+const save = (lang: Lang) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {}
+};
+
+// Server and first client render use English so hydration matches. A saved
+// Indonesian preference is applied after mount while the page is still hidden
+// by the `lang-pending` class (set by the boot script in app/layout.tsx).
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Server + first client render both use "id" so hydration matches; a saved
-  // preference is applied in the effect below, after mount.
-  const [lang, setLang] = useState<Lang>("id");
+  const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "id" || saved === "en") setLang(saved);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch {}
+    if (saved === "id") setLangState("id");
+    else document.documentElement.classList.remove("lang-pending");
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, lang);
     document.documentElement.lang = lang;
+    if (lang === "id") document.documentElement.classList.remove("lang-pending");
   }, [lang]);
 
-  const toggle = () => setLang((prev) => (prev === "id" ? "en" : "id"));
+  // Persist only on an explicit choice, so a first render never overwrites a saved preference
+  const setLang = (next: Lang) => {
+    save(next);
+    setLangState(next);
+  };
+  const toggle = () => setLang(lang === "en" ? "id" : "en");
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggle, t: dict[lang] }}>
