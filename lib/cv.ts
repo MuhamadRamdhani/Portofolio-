@@ -86,41 +86,41 @@ const copy = {
     role: "Full-Stack Developer",
     location: "Bogor, Indonesia",
     summary:
-      "Full-stack developer di PT Viriya Teknologi Data yang membangun platform web dari ujung ke ujung dan menjalankannya di production. Dalam 12 bulan: SaaS multi-tenant sampai production dalam empat bulan, platform kreator yang terintegrasi dengan TikTok dan Instagram, fitur untuk platform sebuah kementerian, dan upgrade middleware pembayaran sebuah bank nasional. Bekerja dengan Claude Code dalam alur kerja berbasis spec dengan TDD dan code review.",
+      "Full-Stack Developer di PT Viriya Teknologi Data yang membangun aplikasi web secara menyeluruh, mulai dari antarmuka hingga server, serta mengelolanya di lingkungan production. Dalam satu tahun terakhir, membawa aplikasi SaaS multi-tenant ke tahap production dalam empat bulan, membangun platform kreator yang terintegrasi dengan TikTok dan Instagram, mengembangkan fitur untuk platform layanan publik sebuah kementerian, serta menangani upgrade middleware pembayaran sebuah bank nasional. Terbiasa bekerja dengan Claude Code melalui alur kerja berbasis spesifikasi, TDD, dan code review.",
     experience: [
       {
         title: "Full-Stack Developer", org: "PT Viriya Teknologi Data", period: "Jul 2026 – Sekarang",
         bullets: [
-          "Membangun platform afiliasi kreator dari ujung ke ujung dengan integrasi TikTok & Instagram dan komisi per view otomatis; sudah di-deploy dan dalam uji pra-rilis.",
-          "Mengerjakan fitur inti platform layanan publik sebuah kementerian yang dibangun dengan microservices.",
-          "Menjalankan upgrade dan migrasi server middleware pembayaran sebuah bank nasional sampai production, serta membangun alert production-nya.",
-          "Memimpin Fase 2 sistem ticketing klien yang pertama kali saya bangun saat magang.",
+          "Membangun platform afiliasi kreator secara menyeluruh, termasuk integrasi TikTok dan Instagram serta perhitungan komisi otomatis berdasarkan jumlah view. Saat ini sudah di-deploy dan dalam tahap uji coba sebelum rilis.",
+          "Mengembangkan fitur inti pada platform layanan publik sebuah kementerian berbasis arsitektur microservices.",
+          "Menangani upgrade dan migrasi server middleware pembayaran sebuah bank nasional hingga tahap production, serta menyiapkan sistem alert untuk memantau layanan production.",
+          "Memimpin pengembangan Fase 2 sistem ticketing klien yang sebelumnya saya bangun saat magang.",
         ],
       },
       {
-        title: "Full-Stack Developer Intern", org: "PT Viriya Teknologi Data", period: "Des 2025 – Jun 2026",
+        title: "Full-Stack Developer (Magang)", org: "PT Viriya Teknologi Data", period: "Des 2025 – Jun 2026",
         bullets: [
-          "Membangun SaaS manajemen aset IT yang mengacu ke ISO dari nol sampai production dalam 4 bulan, dengan coverage test 86%.",
-          "Membangun sistem ticketing dan knowledge base klien (Laravel + Next.js) yang masih dipakai setahun kemudian.",
+          "Membangun aplikasi SaaS manajemen aset IT yang mengacu pada standar ISO, dari nol hingga production dalam 4 bulan, dengan test coverage 86%.",
+          "Membangun sistem ticketing dan knowledge base untuk klien (Laravel + Next.js) yang hingga kini masih digunakan.",
         ],
       },
       {
         title: "Fasilitator & Moderator (freelance)", org: "Kemendikbudristek, acara Beasiswa Unggulan", period: "Sep 2025",
-        bullets: ["Memfasilitasi reviewer dan peserta beasiswa.", "Menjadi moderator sesi diskusi dan tanya jawab."],
+        bullets: ["Memfasilitasi reviewer dan peserta beasiswa.", "Menjadi moderator pada sesi diskusi dan tanya jawab."],
       },
       {
-        title: "Frontend Developer Intern", org: "Diskominfo Kabupaten Malang", period: "Sep 2024 – Feb 2025",
+        title: "Frontend Developer (Magang)", org: "Diskominfo Kabupaten Malang", period: "Sep 2024 – Feb 2025",
         bullets: [
-          "Membangun antarmuka web sistem Single Sign-On, dari prototipe sampai integrasi dengan backend.",
-          "Merancang prototipe dan mockup sebelum implementasi.",
+          "Membangun antarmuka web untuk sistem Single Sign-On (SSO), mulai dari prototipe hingga integrasi dengan backend.",
+          "Merancang prototipe dan mockup sebelum tahap implementasi.",
         ],
       },
     ] as Role[],
     projects: [
-      "SaaS manajemen aset IT: multi-tenant, mengacu ke ISO/IEC 19770-1, 31 modul, 9 role, coverage test API 86% (Fastify, PostgreSQL, Next.js).",
-      "Platform afiliasi kreator: API TikTok & Instagram, komisi per view, 39 halaman, 102 file test backend (Fastify, Prisma, Next.js).",
-      "Portal sertifikasi & lisensi: sertifikat PDF otomatis, registry lisensi terenkripsi, 222 test otomatis (Fastify, Prisma, Next.js).",
-      "Toko coffee roaster (proyek pribadi): toko online dan catatan roasting, 47 test dari unit sampai end-to-end (Next.js, Prisma, GSAP).",
+      "SaaS manajemen aset IT: multi-tenant, mengacu pada ISO/IEC 19770-1, 31 modul, 9 role pengguna, test coverage API 86% (Fastify, PostgreSQL, Next.js).",
+      "Platform afiliasi kreator: integrasi API TikTok dan Instagram, komisi berbasis jumlah view, 39 halaman, 102 file test backend (Fastify, Prisma, Next.js).",
+      "Portal sertifikasi & lisensi: penerbitan sertifikat PDF otomatis, pencatatan lisensi terenkripsi, 222 test otomatis (Fastify, Prisma, Next.js).",
+      "Toko online coffee roaster (proyek pribadi): toko online dan pencatatan proses roasting, 47 test mulai dari unit hingga end-to-end (Next.js, Prisma, GSAP).",
     ],
     education: {
       school: "Universitas Brawijaya, Fakultas Vokasi",
@@ -133,7 +133,7 @@ const copy = {
       ],
     } as Education,
     interpersonal: "Interpersonal: Komunikasi, Manajemen waktu, Manajemen proyek, Kerja tim, Problem solving, Adaptif",
-    languages: "Bahasa: Indonesia (native), Inggris (menengah)",
+    languages: "Bahasa: Bahasa Indonesia (aktif), Bahasa Inggris (menengah)",
     organisation: [
       {
         title: "Menteri Koordinator Kepemudaan", org: "Badan Eksekutif Mahasiswa (BEM)", period: "Jan 2024 – Des 2024",
@@ -145,7 +145,7 @@ const copy = {
       {
         title: "Staf Ahli Pengembangan Sumber Daya Mahasiswa (PSDM)", org: "Badan Eksekutif Mahasiswa (BEM)", period: "Mar 2023 – Des 2023",
         bullets: [
-          "Membuat program kerja untuk mengembangkan skill mahasiswa di bidang bisnis, IT, dan desain.",
+          "Membuat program kerja untuk mewadahi mahasiswa dalam mengembangkan keterampilan di bidang bisnis, IT, dan desain.",
           "Melaksanakan 4+ program kerja di bidang keilmuan, kewirausahaan, dan kepemimpinan.",
         ],
       },
