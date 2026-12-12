@@ -28,7 +28,7 @@ export type Dict = {
     stats: { commits: string; branches: string; months: string };
   };
   about: { heading: string; paragraphs: string[] };
-  story: { heading: string; milestones: Record<MilestoneKey, string>; gapNote: string; opsNote: string };
+  story: { heading: string; milestones: Record<MilestoneKey, string>; diskominfoDid: string; gapNote: string; opsNote: string };
   lanes: Record<LaneSlug, LaneCopy>;
   toolbox: { heading: string; groups: { name: string; items: string[] }[] };
   credentials: {
@@ -85,6 +85,7 @@ export const dict: Record<Lang, Dict> = {
         promoted: "Intern → Full-Stack Developer",
         hackerrank: "HackerRank Software Engineer certification",
       },
+      diskominfoDid: "Built the web interface of a Single Sign-On system, from prototype to backend integration.",
       gapNote: "Time compressed · Feb 2025 – Dec 2025: finished my diploma",
       opsNote: "Dashed line: this work lived on servers, not in a repository.",
     },
@@ -160,8 +161,8 @@ export const dict: Record<Lang, Dict> = {
       "creator-affiliate": {
         title: "Creator-affiliate platform",
         branch: "feat/creator-affiliate",
-        status: "Live",
-        one: "Brands fund campaigns, creators post clips and get paid per view. TikTok and Instagram are connected end to end.",
+        status: "Pre-launch",
+        one: "Brands fund campaigns, creators post clips and get paid per view. Built end to end; TikTok and Instagram run in sandbox ahead of launch.",
         facts: [["Integrations", "TikTok & Instagram APIs"], ["Commissions", "Automated pay-per-view commissions"], ["Scale", "39 pages · 32 data models"]],
         stack: "Fastify · Prisma · PostgreSQL · Next.js · Docker",
         detail: {
@@ -175,7 +176,7 @@ export const dict: Record<Lang, Dict> = {
             "Dockerised both apps and wrote 102 backend test files.",
           ],
           result: [
-            "Live in production; I wrote nearly all of the code across 125 merged pull requests.",
+            "Deployed and tested end to end; launch waits on TikTok and Meta app review. I wrote nearly all of the code across 125 merged pull requests.",
             "Also packaged for a partner company's own deployment.",
           ],
           next: "Finish automated bank payouts and add a self-serve top-up flow.",
@@ -290,7 +291,7 @@ export const dict: Record<Lang, Dict> = {
       body: "Building something like this? Get in touch.",
       copy: "Copy email",
       copied: "Copied",
-      production: "5 systems I build or run in production",
+      production: "4 systems I build or run in production",
       note: "Graph drawn from 11 repositories; dots ≈ 12 commits. Client and product names are left out on purpose.",
     },
     work: {
@@ -339,6 +340,7 @@ export const dict: Record<Lang, Dict> = {
         promoted: "Intern → Full-Stack Developer",
         hackerrank: "Sertifikasi HackerRank Software Engineer",
       },
+      diskominfoDid: "Membangun antarmuka web sistem Single Sign-On, dari prototipe sampai integrasi dengan backend.",
       gapNote: "Waktu dipadatkan · Feb 2025 – Des 2025: menyelesaikan diploma",
       opsNote: "Garis putus-putus: pekerjaan ini ada di server, bukan di repository.",
     },
@@ -414,8 +416,8 @@ export const dict: Record<Lang, Dict> = {
       "creator-affiliate": {
         title: "Platform afiliasi kreator",
         branch: "feat/creator-affiliate",
-        status: "Live",
-        one: "Brand mendanai kampanye, kreator memposting klip dan dibayar per view. TikTok dan Instagram terhubung dari ujung ke ujung.",
+        status: "Pra-rilis",
+        one: "Brand mendanai kampanye, kreator memposting klip dan dibayar per view. Dibangun dari ujung ke ujung; TikTok dan Instagram berjalan di sandbox menjelang rilis.",
         facts: [["Integrasi", "API TikTok & Instagram"], ["Komisi", "Komisi per view otomatis"], ["Skala", "39 halaman · 32 model data"]],
         stack: "Fastify · Prisma · PostgreSQL · Next.js · Docker",
         detail: {
@@ -429,7 +431,7 @@ export const dict: Record<Lang, Dict> = {
             "Membungkus kedua aplikasi dengan Docker dan menulis 102 file test backend.",
           ],
           result: [
-            "Live di production; hampir seluruh kodenya saya tulis lewat 125 pull request yang di-merge.",
+            "Sudah di-deploy dan dites dari ujung ke ujung; rilis menunggu review aplikasi dari TikTok dan Meta. Hampir seluruh kodenya saya tulis lewat 125 pull request yang di-merge.",
             "Juga dipaketkan untuk deployment milik perusahaan partner.",
           ],
           next: "Menyelesaikan pembayaran otomatis ke bank dan menambahkan alur top-up mandiri.",
@@ -544,7 +546,7 @@ export const dict: Record<Lang, Dict> = {
       body: "Sedang membangun sesuatu seperti ini? Silakan hubungi saya.",
       copy: "Salin email",
       copied: "Tersalin",
-      production: "5 sistem yang saya bangun atau jalankan di production",
+      production: "4 sistem yang saya bangun atau jalankan di production",
       note: "Grafik dari 11 repository; titik ≈ 12 commit. Nama klien dan produk sengaja tidak ditampilkan.",
     },
     work: {

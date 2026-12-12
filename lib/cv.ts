@@ -20,7 +20,7 @@ const copy = {
       {
         title: "Full-Stack Developer", org: "PT Viriya Teknologi Data", period: "Jul 2026 – Present",
         bullets: [
-          "Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions, live in production.",
+          "Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.",
           "Delivered core features for a government ministry's public-service platform built on microservices.",
           "Ran a national bank's payment-middleware upgrade and server migration up to production, and built its production alerting.",
           "Leading Phase 2 of the client ticketing system I first built as an intern.",
@@ -60,7 +60,7 @@ const copy = {
       {
         title: "Full-Stack Developer", org: "PT Viriya Teknologi Data", period: "Jul 2026 – Sekarang",
         bullets: [
-          "Membangun platform afiliasi kreator dari ujung ke ujung dengan integrasi TikTok & Instagram dan komisi per view otomatis, live di production.",
+          "Membangun platform afiliasi kreator dari ujung ke ujung dengan integrasi TikTok & Instagram dan komisi per view otomatis; sudah di-deploy dan dalam uji pra-rilis.",
           "Mengerjakan fitur inti platform layanan publik sebuah kementerian yang dibangun dengan microservices.",
           "Menjalankan upgrade dan migrasi server middleware pembayaran sebuah bank nasional sampai production, serta membangun alert production-nya.",
           "Memimpin Fase 2 sistem ticketing klien yang pertama kali saya bangun saat magang.",

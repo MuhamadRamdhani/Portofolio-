@@ -12,7 +12,7 @@ I'm a full-stack developer at PT Viriya Teknologi Data. I build web platforms en
 
 In the last twelve months that meant:
 • A multi-tenant IT asset management SaaS, aligned with ISO/IEC 19770-1, taken from an empty repository to production in four months, with 86% API test coverage.
-• A creator-affiliate platform with TikTok and Instagram integrations and automated pay-per-view commissions, live in production.
+• A creator-affiliate platform with TikTok and Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 • Core features for a government ministry's public-service platform built on microservices.
 • The upgrade and server migration of a national bank's payment middleware up to production, plus its production alerting.
 
@@ -27,7 +27,7 @@ Portfolio: https://muhamadramdhani.vercel.app
 ### PT Viriya Teknologi Data (one company, two positions)
 
 **Position 1: Full-Stack Developer** · Employment type: Full-time · Jul 2026 – Present
-- Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions, live in production.
+- Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 - Delivered core features for a government ministry's public-service platform built on microservices.
 - Ran a national bank's payment-middleware upgrade and server migration up to production, and built its production alerting.
 - Leading Phase 2 of the client ticketing system I first built as an intern.

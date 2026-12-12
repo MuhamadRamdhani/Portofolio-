@@ -1,4 +1,6 @@
 import { describe, expect, test } from "vitest";
+import { readFileSync } from "node:fs";
+import { cv } from "@/lib/cv";
 import { dict } from "@/lib/content";
 import { contact, site, socials } from "@/lib/data";
 import { lanes } from "@/lib/history";
@@ -67,6 +69,22 @@ describe("bilingual content", () => {
   });
 
   test("production wording", () => {
-    expect(dict.en.contact.production).toBe("5 systems I build or run in production");
+    expect(dict.en.contact.production).toBe("4 systems I build or run in production");
+    expect(dict.id.contact.production).toBe("4 sistem yang saya bangun atau jalankan di production");
+  });
+
+  test("creator platform is not claimed as live before launch", () => {
+    for (const lang of ["en", "id"] as const) {
+      const c = dict[lang].lanes["creator-affiliate"];
+      expect(c.status).not.toMatch(/live|production/i);
+      expect([c.one, ...c.detail.result].join(" ")).not.toMatch(/live (in|di) production|connected end to end|terhubung dari ujung ke ujung/i);
+      expect(cv(lang).experience[0].bullets.join(" ")).not.toMatch(/live (in|di) production/i);
+    }
+    expect(readFileSync("docs/linkedin.md", "utf8")).not.toMatch(/live in production/i);
+  });
+
+  test("the Diskominfo milestone says what was built there", () => {
+    expect(dict.en.story.diskominfoDid).toMatch(/Single Sign-On/);
+    expect(dict.id.story.diskominfoDid).toMatch(/Single Sign-On/);
   });
 });

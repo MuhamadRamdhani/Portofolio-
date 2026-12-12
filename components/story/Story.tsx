@@ -29,6 +29,7 @@ export function Story() {
                   <article key={key} className="commit ms" data-start={e.date} data-ms={key} style={cssVar("var(--spine)")}>
                     <div className="meta"><span>{e.date.slice(0, 7)}</span><span className="branch">tag {key}</span></div>
                     <h3>{t.story.milestones[key]}</h3>
+                    {key === "diskominfo" && <p className="one">{t.story.diskominfoDid}</p>}
                     {key === "diskominfo" && <p className="note">{t.story.gapNote}</p>}
                   </article>
                 );
