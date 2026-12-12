@@ -8,10 +8,11 @@ import { dict, type Lang } from "@/lib/content";
 import { contact, site, socials } from "@/lib/data";
 
 type Role = { title: string; org: string; period: string; bullets: string[] };
+type Education = { school: string; degree: string; period: string; bullets: string[] };
 
 const copy = {
   en: {
-    titles: ["Summary", "Experience", "Selected projects", "Skills", "Certifications", "Education", "Other"],
+    titles: ["Summary", "Education", "Work experience", "Selected projects", "Certifications", "Organisational experience", "Skills"],
     role: "Full-Stack Developer",
     location: "Bogor, Indonesia",
     summary:
@@ -34,8 +35,15 @@ const copy = {
         ],
       },
       {
+        title: "Facilitator & Moderator (freelance)", org: "Kemendikbudristek, Beasiswa Unggulan scholarship event", period: "Sep 2025",
+        bullets: ["Facilitated reviewers and scholarship candidates.", "Moderated the discussion and Q&A sessions."],
+      },
+      {
         title: "Frontend Developer Intern", org: "Diskominfo Kabupaten Malang", period: "Sep 2024 – Feb 2025",
-        bullets: ["Built the web interface of a Single Sign-On system, from prototype to backend integration."],
+        bullets: [
+          "Built the web interface of a Single Sign-On system, from prototype to backend integration.",
+          "Designed prototypes and mockups before implementation.",
+        ],
       },
     ] as Role[],
     projects: [
@@ -44,14 +52,37 @@ const copy = {
       "Certification & license portals: auto-issued PDF certificates, encrypted license registry, 222 automated tests (Fastify, Prisma, Next.js).",
       "Coffee roaster store (own project): storefront and roasting log, 47 tests from unit to end-to-end (Next.js, Prisma, GSAP).",
     ],
+    education: {
+      school: "Universitas Brawijaya, Faculty of Vocational Studies",
+      degree: "D3 (A.Md.) Information Technology",
+      period: "Aug 2022 – Jul 2025",
+      bullets: [
+        "GPA 3.58 / 4.00",
+        "Built a full-stack e-commerce app (Laravel) with stock management and automated sales reports.",
+        "Designed a satisfaction-survey app with interactive data visualisation for feedback analysis.",
+      ],
+    } as Education,
+    interpersonal: "Interpersonal: Communication, Time management, Project management, Teamwork, Problem solving, Adaptability",
     languages: "Languages: Indonesian (native), English (intermediate)",
-    other: [
-      "Coordinating Minister of Youth, Student Executive Board (2024); Staff, Student Resource Development (2023).",
-      "Facilitator & moderator (freelance), Kemendikbudristek scholarship event (Sep 2025).",
-    ],
+    organisation: [
+      {
+        title: "Coordinating Minister of Youth", org: "Student Executive Board (BEM)", period: "Jan 2024 – Dec 2024",
+        bullets: [
+          "Coordinated with student affairs, lecturers and the dean's office on the board's activities.",
+          "Set the strategic direction and reviewed each ministry's performance regularly.",
+        ],
+      },
+      {
+        title: "Staff, Student Resource Development (PSDM)", org: "Student Executive Board (BEM)", period: "Mar 2023 – Dec 2023",
+        bullets: [
+          "Created programmes for students to build skills in business, IT and design.",
+          "Ran 4+ programmes in learning, entrepreneurship and leadership.",
+        ],
+      },
+    ] as Role[],
   },
   id: {
-    titles: ["Ringkasan", "Pengalaman", "Proyek pilihan", "Keahlian", "Sertifikasi", "Pendidikan", "Lainnya"],
+    titles: ["Profil", "Pendidikan", "Pengalaman kerja", "Proyek pilihan", "Sertifikasi", "Pengalaman organisasi", "Keahlian"],
     role: "Full-Stack Developer",
     location: "Bogor, Indonesia",
     summary:
@@ -74,8 +105,15 @@ const copy = {
         ],
       },
       {
+        title: "Fasilitator & Moderator (freelance)", org: "Kemendikbudristek, acara Beasiswa Unggulan", period: "Sep 2025",
+        bullets: ["Memfasilitasi reviewer dan peserta beasiswa.", "Menjadi moderator sesi diskusi dan tanya jawab."],
+      },
+      {
         title: "Frontend Developer Intern", org: "Diskominfo Kabupaten Malang", period: "Sep 2024 – Feb 2025",
-        bullets: ["Membangun antarmuka web sistem Single Sign-On, dari prototipe sampai integrasi dengan backend."],
+        bullets: [
+          "Membangun antarmuka web sistem Single Sign-On, dari prototipe sampai integrasi dengan backend.",
+          "Merancang prototipe dan mockup sebelum implementasi.",
+        ],
       },
     ] as Role[],
     projects: [
@@ -84,11 +122,34 @@ const copy = {
       "Portal sertifikasi & lisensi: sertifikat PDF otomatis, registry lisensi terenkripsi, 222 test otomatis (Fastify, Prisma, Next.js).",
       "Toko coffee roaster (proyek pribadi): toko online dan catatan roasting, 47 test dari unit sampai end-to-end (Next.js, Prisma, GSAP).",
     ],
+    education: {
+      school: "Universitas Brawijaya, Fakultas Vokasi",
+      degree: "D3 (A.Md.) Teknologi Informasi",
+      period: "Agu 2022 – Jul 2025",
+      bullets: [
+        "IPK 3,58 / 4,00",
+        "Membangun aplikasi e-commerce full-stack (Laravel) dengan manajemen stok dan laporan penjualan otomatis.",
+        "Merancang aplikasi survei kepuasan dengan visualisasi data interaktif untuk analisis umpan balik.",
+      ],
+    } as Education,
+    interpersonal: "Interpersonal: Komunikasi, Manajemen waktu, Manajemen proyek, Kerja tim, Problem solving, Adaptif",
     languages: "Bahasa: Indonesia (native), Inggris (menengah)",
-    other: [
-      "Menteri Koordinator Kepemudaan, BEM (2024); Staf Ahli PSDM, BEM (2023).",
-      "Fasilitator & moderator (freelance), acara beasiswa Kemendikbudristek (Sep 2025).",
-    ],
+    organisation: [
+      {
+        title: "Menteri Koordinator Kepemudaan", org: "Badan Eksekutif Mahasiswa (BEM)", period: "Jan 2024 – Des 2024",
+        bullets: [
+          "Berkoordinasi dengan bidang kemahasiswaan, dosen, dan dekanat dalam kegiatan organisasi.",
+          "Menetapkan arah strategis dan mengevaluasi kinerja tiap kementerian secara berkala.",
+        ],
+      },
+      {
+        title: "Staf Ahli Pengembangan Sumber Daya Mahasiswa (PSDM)", org: "Badan Eksekutif Mahasiswa (BEM)", period: "Mar 2023 – Des 2023",
+        bullets: [
+          "Membuat program kerja untuk mengembangkan skill mahasiswa di bidang bisnis, IT, dan desain.",
+          "Melaksanakan 4+ program kerja di bidang keilmuan, kewirausahaan, dan kepemimpinan.",
+        ],
+      },
+    ] as Role[],
   },
 };
 
@@ -108,10 +169,10 @@ export function cv(lang: Lang) {
     summary: c.summary,
     experience: c.experience,
     projects: c.projects,
-    skills: [...d.toolbox.groups.map((g) => `${g.name}: ${g.items.join(", ")}`), c.languages],
+    skills: [...d.toolbox.groups.map((g) => `${g.name}: ${g.items.join(", ")}`), c.interpersonal, c.languages],
     certifications: d.credentials.certs.map((x) => `${x.name} · ${x.issuer} · ${x.date}${x.id ? ` · ID ${x.id}` : ""}`),
-    education: d.credentials.education,
-    other: c.other,
+    education: c.education,
+    organisation: c.organisation,
   };
 }
 

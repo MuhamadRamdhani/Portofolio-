@@ -54,7 +54,7 @@ describe("bilingual content", () => {
 
   test("certifications in order with HackerRank first", () => {
     expect(dict.en.credentials.certs[0].id).toBe("BCC66E825044");
-    expect(dict.en.credentials.certs).toHaveLength(3);
+    expect(dict.en.credentials.certs).toHaveLength(4);
   });
 
   test("site data has no phone and correct logo", () => {

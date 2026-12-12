@@ -53,8 +53,9 @@ Skills: Next.js · Fastify · PostgreSQL · Laravel · Playwright
 ## Licenses & certifications
 
 1. **Software Engineer Certification** · HackerRank · Issued Nov 2026 · Credential ID BCC66E825044 · Credential URL: copy it from your HackerRank certificate page (don't type it by hand)
-2. **Junior Web Developer** · BNSP (Badan Nasional Sertifikasi Profesi) · Issued 2025
-3. **Generative AI for Software Development** · IBM SkillsBuild · Issued 2025
+2. **JavaScript (Basic)** · HackerRank · Issued Dec 2026 · Credential ID A882C0B560C7 · Credential URL: copy it from your HackerRank certificate page
+3. **Junior Web Developer** · BNSP (Badan Nasional Sertifikasi Profesi) · Issued 2025
+4. **Generative AI for Software Development** · IBM SkillsBuild · Issued 2025
 
 ## Skills
 
@@ -79,7 +80,7 @@ Ganti di profil LinkedIn kamu, satu per satu:
 - [ ] **Pengalaman PT Viriya:** pecah entri "Desember 2025 – Present" jadi **dua posisi** di bawah satu perusahaan: Intern (Des 2025 – Jun 2026) lalu Full-Stack Developer (Jul 2026 – sekarang, Full-time).
 - [ ] **Pengalaman Kominfo:** ubah nama jadi "Diskominfo Kabupaten Malang", judul jadi "Frontend Developer Intern", jenis "Internship", lokasi "Kabupaten Malang", tanggal Sep 2024 – **Feb 2025**.
 - [ ] **Pendidikan:** isi gelar D3 (A.Md.), tahun 2022–2025, dan IPK 3.58.
-- [ ] **Sertifikasi:** tambahkan HackerRank Software Engineer (paling atas, dengan Credential ID + URL), perbarui BNSP dan IBM, **hapus** "Microsoft Office Desktop Application".
+- [ ] **Sertifikasi:** tambahkan HackerRank Software Engineer (paling atas) dan HackerRank JavaScript (Basic) di bawahnya, masing-masing dengan Credential ID + URL, perbarui BNSP dan IBM, **hapus** "Microsoft Office Desktop Application".
 - [ ] **Skills:** tambahkan daftar di atas dan pin 5 teratas.
 - [ ] **Featured:** tambahkan portfolio dan sertifikat HackerRank.
 - [ ] **Banner:** pakai gambar preview Git Line dari website (`/opengraph-image`) supaya tidak abu-abu default.

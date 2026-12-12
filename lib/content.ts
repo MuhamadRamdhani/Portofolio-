@@ -277,6 +277,7 @@ export const dict: Record<Lang, Dict> = {
       educationHeading: "Education",
       certs: [
         { name: "Software Engineer Certification", issuer: "HackerRank", date: "Nov 2026", id: "BCC66E825044" },
+        { name: "JavaScript (Basic)", issuer: "HackerRank", date: "Dec 2026", id: "A882C0B560C7" },
         { name: "Junior Web Developer", issuer: "BNSP (Indonesian Professional Certification Authority)", date: "2025" },
         { name: "Generative AI for Software Development", issuer: "IBM SkillsBuild", date: "2025" },
       ],
@@ -532,6 +533,7 @@ export const dict: Record<Lang, Dict> = {
       educationHeading: "Pendidikan",
       certs: [
         { name: "Software Engineer Certification", issuer: "HackerRank", date: "Nov 2026", id: "BCC66E825044" },
+        { name: "JavaScript (Basic)", issuer: "HackerRank", date: "Dec 2026", id: "A882C0B560C7" },
         { name: "Junior Web Developer", issuer: "BNSP (Badan Nasional Sertifikasi Profesi)", date: "2025" },
         { name: "Generative AI for Software Development", issuer: "IBM SkillsBuild", date: "2025" },
       ],
