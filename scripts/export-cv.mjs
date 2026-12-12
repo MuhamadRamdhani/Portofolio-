@@ -52,7 +52,7 @@ try {
   for (const lang of ["en", "id"]) {
     const out = `public/cv-muhamad-ramdhani-${lang}.pdf`;
     await page.goto(`${base}/cv/${lang}`, { waitUntil: "networkidle" });
-    await page.evaluate((t) => { const s = document.querySelector("[data-phone]"); if (s) s.textContent = ` · ${t}`; }, tel);
+    await page.evaluate((t) => { const s = document.querySelector("[data-phone]"); if (s) s.textContent = ` | ${t}`; }, tel);
     await page.pdf({ path: out, format: "A4", printBackground: false, preferCSSPageSize: true });
     const n = pageCount(out);
     console.log(`${out}: ${n} page(s)`);
