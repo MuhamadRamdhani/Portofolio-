@@ -95,3 +95,10 @@ test("ticketing Phase 2 says solo work, not leading a team", () => {
   expect(dict.en.lanes.ticketing.one).toMatch(/on my own/);
   expect(dict.id.lanes.ticketing.one).toMatch(/seorang diri/);
 });
+
+test("payment middleware says set up on the bank's new servers, not a server migration", () => {
+  const all = JSON.stringify([dict.en.lanes["payment-middleware"], dict.id.lanes["payment-middleware"], cv("en").experience[0], cv("id").experience[0]]) + readFileSync("docs/linkedin.md", "utf8");
+  expect(all).not.toMatch(/migrat|migrasi/i);
+  expect(dict.en.lanes["payment-middleware"].one).toMatch(/new servers/);
+  expect(dict.id.lanes["payment-middleware"].one).toMatch(/server baru/);
+});

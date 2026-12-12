@@ -14,7 +14,7 @@ In the last twelve months that meant:
 • A multi-tenant IT asset management SaaS, aligned with ISO/IEC 19770-1, taken from an empty repository to production in four months, with 86% API test coverage.
 • A creator-affiliate platform with TikTok and Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 • Core features for a government ministry's public-service platform built on microservices.
-• The upgrade and server migration of a national bank's payment middleware up to production, plus its production alerting.
+• The upgrade of a national bank's payment middleware and its setup on the bank's new servers up to production, plus its production alerting.
 
 I work with Claude Code in a spec-driven workflow with TDD and code review, so speed doesn't cost quality.
 
@@ -29,7 +29,7 @@ Portfolio: https://muhamadramdhani.vercel.app
 **Position 1: Full-Stack Developer** · Employment type: Full-time · Jul 2026 – Present
 - Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 - Delivered core features for a government ministry's public-service platform built on microservices.
-- Ran a national bank's payment-middleware upgrade and server migration up to production, and built its production alerting.
+- Upgraded a national bank's payment middleware and set it up on the bank's new servers up to production, then built its production alerting.
 - Building Phase 2 on my own of the client ticketing system I first built as an intern.
 
 Skills: Next.js · Fastify · Prisma · Docker · Grafana
