@@ -19,6 +19,8 @@ export function GitGraph({ listRef }: { listRef: RefObject<HTMLDivElement> }) {
     if (!svg || !list) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let hover = -1, reveal = reduce ? Infinity : 0, raf = 0;
+    // Dimming is opt-in from here, so the list stays readable without JS or with reduced motion
+    if (!reduce) list.dataset.reveal = "";
 
     const draw = () => {
       const H = list.offsetHeight, W = svg.parentElement?.clientWidth ?? 0;
@@ -62,6 +64,8 @@ export function GitGraph({ listRef }: { listRef: RefObject<HTMLDivElement> }) {
         }
       });
       svg.innerHTML = o + "</g>";
+      // A commit lights up once the drawn line has reached its node
+      items.forEach((el) => el.classList.toggle("lit", el.offsetTop + 30 <= reveal));
     };
 
     const onScroll = () => {
@@ -87,6 +91,7 @@ export function GitGraph({ listRef }: { listRef: RefObject<HTMLDivElement> }) {
       ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener(LANE_HOVER, onHover);
+      delete list.dataset.reveal;
     };
   }, [listRef]);
 

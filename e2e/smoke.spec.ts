@@ -109,3 +109,12 @@ test("public pages never show the phone number or placeholder copy", async ({ re
     expect(html, path).not.toMatch(/go here once it's deployed|masuk di sini setelah di-deploy/);
   }
 });
+
+test("story commits stay dim until the graph line reaches them, then light up", async ({ page }) => {
+  await page.goto("/");
+  const last = page.locator(".story .commit:not(.end)").last();
+  await expect.poll(() => last.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 5000 }).toBeLessThan(0.5);
+  await last.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => last.evaluate((el) => getComputedStyle(el).opacity), { timeout: 5000 }).toBe("1");
+});

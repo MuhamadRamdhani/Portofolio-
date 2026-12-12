@@ -29,7 +29,9 @@ export function Hero() {
     const root = rootRef.current;
     if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let revert = () => {};
+    let dead = false;
     import("gsap").then(({ gsap }) => {
+      if (dead) return;
       const ctx = gsap.context(() => {
         // Headline reveal is pure CSS (starts at first paint); hero copy is not animated so LCP is not delayed
         root.querySelectorAll<HTMLElement>("[data-count]").forEach((b) => {
@@ -39,7 +41,10 @@ export function Hero() {
       }, root);
       revert = () => ctx.revert();
     });
-    return () => revert();
+    return () => {
+      dead = true;
+      revert();
+    };
   }, []);
 
   const total = displayTotal(TOTAL);

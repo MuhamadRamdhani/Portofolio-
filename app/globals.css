@@ -97,6 +97,9 @@ html.lang-pending .top, html.lang-pending main { visibility: hidden; }
 .commit.ms { padding-block: 22px 28px; grid-template-columns: 1fr; }
 .commit.ms h3 { font-size: clamp(1.1rem, 2vw, 1.45rem); color: var(--ink2); font-weight: 500; letter-spacing: -.02em; }
 .commit.end { border: 0; padding: 0; min-height: 1px; }
+/* story commits stay dark until the git line reaches them (GitGraph sets data-reveal and .lit) */
+[data-reveal] > .commit { opacity: .2; transition: opacity .45s cubic-bezier(0.23, 1, 0.32, 1); }
+[data-reveal] > .commit.lit { opacity: 1; }
 .note, .opsnote { font: 400 11px/1.5 var(--mono); font-variation-settings: "wdth" 82; color: var(--ink3); margin: 8px 0 0; }
 .shot { margin-top: 14px; aspect-ratio: 16 / 9; max-width: 100%; border: 1px dashed color-mix(in oklab, var(--c) 60%, transparent); display: grid; place-items: center; text-align: center; padding: 16px; font: 400 11.5px/1.5 var(--mono); font-variation-settings: "wdth" 85; color: var(--ink3);
   background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in oklab, var(--c) 8%, transparent) 10px 11px); }
