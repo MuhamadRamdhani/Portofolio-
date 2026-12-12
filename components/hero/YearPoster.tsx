@@ -5,8 +5,8 @@ import { ribbonOffset, xOfTime } from "@/lib/year3d";
 export function YearPoster() {
   const range = timelineRange();
   const W = 1350, H = 1000, mid = H / 2;
-  const X = (t: number) => W / 2 + xOfTime(t, range) * 118;
-  const Y = (oy: number) => mid - oy * 150;
+  const X = (t: number) => Math.round(W / 2 + xOfTime(t, range) * 118);
+  const Y = (oy: number) => Math.round(mid - oy * 150);
   const maxCommits = Math.max(...lanes.map((l) => l.commits));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMidYMid meet">

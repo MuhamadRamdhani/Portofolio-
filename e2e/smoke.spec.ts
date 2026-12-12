@@ -105,7 +105,7 @@ test("language toggle shows a visible keyboard focus ring", async ({ page }) => 
 test("public pages never show the phone number or placeholder copy", async ({ request }) => {
   for (const path of ["/", "/cv/en", "/cv/id", "/work/coffee-store"]) {
     const html = await (await request.get(path)).text();
-    expect(html, path).not.toContain("857");
+    expect(html, path).not.toMatch(/857\D{0,3}6146|6146\D{0,3}4821/);
     expect(html, path).not.toMatch(/go here once it's deployed|masuk di sini setelah di-deploy/);
   }
 });
