@@ -2,13 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
-import { activeMonths, axisLabels, commitTotal, displayTotal, lanes, timelineRange } from "@/lib/history";
+import { activeMonths, axisLabels, commitTotal, displayTotal, lanes, monthTicks, monthlyPace, timelineRange } from "@/lib/history";
 import { Year3D } from "@/components/hero/Year3D";
 import { YearPoster } from "@/components/hero/YearPoster";
 
 const TOTAL = commitTotal();
 const MONTHS = activeMonths();
 const RANGE = timelineRange();
+// Per-month pace bars under the 3D year; labels sit on every third month plus the last
+const TICKS = monthTicks(RANGE);
+const PACE = monthlyPace(RANGE);
+const PEAK = Math.max(...PACE);
+const LABEL_AT = TICKS.map((_, i) => i % 3 === 0 || i === TICKS.length - 1);
 
 // Lane hover is shared with the story graph through a window event
 export const LANE_HOVER = "lane-hover";
@@ -71,7 +76,14 @@ export function Hero() {
             <YearPoster />
             <Year3D hover={hover} onReady={onReady} />
           </div>
-          <div className="axis" aria-hidden="true">{axisLabels(RANGE, lang).map((a) => <span key={a}>{a}</span>)}</div>
+          <div className="axis" aria-hidden="true" style={{ ["--n" as string]: TICKS.length }}>
+            {PACE.map((p, i) => <i key={i} className={i === TICKS.length - 1 ? "now" : undefined} style={{ height: `${p > 0 ? Math.max(8, (p / PEAK) * 100) : 3}%` }} />)}
+            {(() => {
+              const labels = axisLabels(RANGE, lang);
+              let k = 0;
+              return TICKS.map((_, i) => <span key={i}>{LABEL_AT[i] ? labels[k++] : ""}</span>);
+            })()}
+          </div>
           <ul className="legend" onMouseLeave={() => hoverLane(-1)}>
             {lanes.map((l, i) => (
               <li key={l.slug}>

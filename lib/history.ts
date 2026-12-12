@@ -93,6 +93,33 @@ export function monthTicks(range: { t0: number; t1: number }): number[] {
   }
 }
 
+const DAY = 864e5;
+
+// Commits per month, spreading each lane's commits evenly over its active days
+export function monthlyCommits(range: { t0: number; t1: number }, ls: Lane[] = lanes): number[] {
+  const ticks = monthTicks(range);
+  const out = ticks.map(() => 0);
+  for (const l of ls) {
+    const spans = l.segs.map((s) => [toTime(s.start), toTime(s.end) + DAY] as const);
+    const total = spans.reduce((sum, [a, b]) => sum + (b - a), 0);
+    ticks.forEach((m0, i) => {
+      const m1 = i + 1 < ticks.length ? ticks[i + 1] : range.t1 + DAY;
+      for (const [a, b] of spans) out[i] += (l.commits * Math.max(0, Math.min(b, m1) - Math.max(a, m0))) / total;
+    });
+  }
+  return out;
+}
+
+// Commits per day in each month, counting only days up to NOW so the running month is judged fairly
+export function monthlyPace(range: { t0: number; t1: number }, ls: Lane[] = lanes): number[] {
+  const ticks = monthTicks(range), end = toTime(NOW) + DAY;
+  return monthlyCommits(range, ls).map((c, i) => {
+    const m1 = Math.min(i + 1 < ticks.length ? ticks[i + 1] : range.t1 + DAY, end);
+    const days = Math.max(1, (m1 - ticks[i]) / DAY);
+    return c / days;
+  });
+}
+
 const MONTHS: Record<"en" | "id", string[]> = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],

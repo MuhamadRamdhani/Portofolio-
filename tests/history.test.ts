@@ -6,6 +6,9 @@ import {
   dotTimes,
   lanes,
   makeYOf,
+  monthTicks,
+  monthlyCommits,
+  monthlyPace,
   segmentPath,
   timelineRange,
   toTime,
@@ -107,5 +110,27 @@ describe("timeline is derived from data (6-month update)", () => {
   test("activeMonths counts from the first branch to NOW", async () => {
     const { activeMonths } = await import("@/lib/history");
     expect(activeMonths()).toBe(12);
+  });
+});
+
+describe("monthlyCommits", () => {
+  const range = timelineRange();
+  const m = monthlyCommits(range);
+
+  test("one value per month tick", () => {
+    expect(m).toHaveLength(monthTicks(range).length);
+  });
+
+  test("adds up to the lanes' commits", () => {
+    expect(Math.abs(m.reduce((a, b) => a + b, 0) - lanes.reduce((a, l) => a + l.commits, 0))).toBeLessThan(2);
+  });
+
+  test("per-day pace shows the last quarter as the busiest, and the running month is not empty", () => {
+    const r = monthlyPace(range);
+    const idx = (iso: string) => monthTicks(range).indexOf(Date.parse(iso + "T00:00:00Z"));
+    expect(r).toHaveLength(m.length);
+    expect(r[idx("2026-11-01")]).toBeGreaterThan(3 * r[idx("2026-03-01")]);
+    expect(r[idx("2026-10-01")]).toBe(Math.max(...r));
+    expect(r[idx("2026-12-01")]).toBeGreaterThan(0.5 * Math.max(...r));
   });
 });
