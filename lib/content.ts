@@ -230,7 +230,7 @@ export const dict: Record<Lang, Dict> = {
         status: "Production",
         one: "Ran the upgrade and server migration of a national bank's payment middleware up to production, then built its alerting.",
         facts: [["Incident", "Traced a nightly outage to its source"], ["Alerting", "Probe → Loki → Grafana email"], ["Environment", "Air-gapped servers"]],
-        stack: "Docker · Linux · Grafana · Loki · Redis",
+        stack: "Docker · Linux · Grafana · Loki",
         detail: {
           context:
             "The middleware connects a national bank to Indonesia's real-time payment system. I didn't write it; my job was to upgrade it, move it to new servers and keep it observable.",
@@ -484,7 +484,7 @@ export const dict: Record<Lang, Dict> = {
         status: "Production",
         one: "Menjalankan upgrade dan migrasi server middleware pembayaran sebuah bank nasional sampai production, lalu membangun alert-nya.",
         facts: [["Insiden", "Menemukan sumber gangguan tiap malam"], ["Alerting", "Probe → Loki → email Grafana"], ["Lingkungan", "Server air-gapped"]],
-        stack: "Docker · Linux · Grafana · Loki · Redis",
+        stack: "Docker · Linux · Grafana · Loki",
         detail: {
           context:
             "Middleware ini menghubungkan sebuah bank nasional ke sistem pembayaran real-time Indonesia. Bukan saya yang menulisnya; tugas saya meng-upgrade, memindahkannya ke server baru, dan menjaganya tetap terpantau.",
