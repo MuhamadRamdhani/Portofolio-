@@ -43,7 +43,7 @@ export type Dict = {
 };
 
 const toolboxGroups = [
-  { name: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js"] },
+  { name: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Technical SEO"] },
   { name: "Backend", items: ["Node.js (Fastify)", "Laravel", "Prisma", "REST", "OAuth (TikTok & Instagram APIs)"] },
   { name: "Data", items: ["PostgreSQL", "MySQL", "Redis", "RabbitMQ", "MinIO/S3"] },
   { name: "DevOps", items: ["Docker", "GitHub Actions", "Linux (Ubuntu)", "Nginx", "Grafana", "Loki"] },
@@ -142,7 +142,7 @@ export const dict: Record<Lang, Dict> = {
         status: "Live",
         one: "Redesigned a data & software consultancy's site around a scroll-driven 3D scene, and built pages for a technology company on a headless CMS.",
         facts: [["Motion", "WebGL scene, GSAP, Lenis"], ["SEO", "Audit, metadata, sitemaps"], ["Security", "Headers and enforced CSP"]],
-        stack: "Next.js · Three.js · GSAP · Headless CMS",
+        stack: "Next.js · Three.js · GSAP · Headless CMS · SEO",
         detail: {
           context:
             "Two company websites: one for a data and software consultancy, one for a technology company. Both needed to look current, load fast and be found on search.",
@@ -396,7 +396,7 @@ export const dict: Record<Lang, Dict> = {
         status: "Live",
         one: "Redesign situs konsultan data & software dengan scene 3D yang digerakkan scroll, dan membangun halaman untuk perusahaan teknologi di atas headless CMS.",
         facts: [["Motion", "Scene WebGL, GSAP, Lenis"], ["SEO", "Audit, metadata, sitemap"], ["Keamanan", "Header dan CSP yang ditegakkan"]],
-        stack: "Next.js · Three.js · GSAP · Headless CMS",
+        stack: "Next.js · Three.js · GSAP · Headless CMS · SEO",
         detail: {
           context:
             "Dua website perusahaan: satu untuk konsultan data dan software, satu untuk perusahaan teknologi. Keduanya perlu terlihat modern, cepat dibuka, dan mudah ditemukan di mesin pencari.",

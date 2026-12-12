@@ -60,7 +60,7 @@ Skills: Next.js · Fastify · PostgreSQL · Laravel · Playwright
 
 Pin these 5 at the top: Full-Stack Development · Next.js · Node.js · Laravel · Docker
 
-Add: React · TypeScript · Fastify · Prisma · PostgreSQL · MySQL · Redis · RabbitMQ · Tailwind CSS · GSAP · Three.js · REST APIs · OAuth · GitHub Actions · Linux · Nginx · Grafana · Vitest · Playwright · SonarQube · Claude Code
+Add: React · TypeScript · Technical SEO · Fastify · Prisma · PostgreSQL · MySQL · Redis · RabbitMQ · Tailwind CSS · GSAP · Three.js · REST APIs · OAuth · GitHub Actions · Linux · Nginx · Grafana · Vitest · Playwright · SonarQube · Claude Code
 
 ## Featured
 
