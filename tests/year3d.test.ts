@@ -9,15 +9,20 @@ describe("year3d geometry", () => {
     expect(xOfTime(r.t1, r)).toBe(5);
   });
 
-  test("ribbonOffset places all 8 lanes at distinct points on a ring", () => {
-    const pts = Array.from({ length: 8 }, (_, i) => ribbonOffset(i, 8));
+  test("ribbonOffset places all 8 lanes at distinct points", () => {
+    const pts = Array.from({ length: 8 }, (_, i) => ribbonOffset(i, 8, 0.5));
     const keys = new Set(pts.map((p) => `${p.y.toFixed(3)},${p.z.toFixed(3)}`));
     expect(keys.size).toBe(8);
-    for (const p of pts) {
-      const r = Math.hypot(p.y, p.z);
-      expect(r).toBeGreaterThanOrEqual(1.0);
-      expect(r).toBeLessThanOrEqual(1.7);
-    }
+  });
+
+  test("every lane rises above the spine, so recent lanes never point downward", () => {
+    for (let i = 0; i < 8; i++) expect(ribbonOffset(i, 8, 0).y).toBeGreaterThan(0.3);
+  });
+
+  test("lanes with more commits stand further from the spine", () => {
+    const small = ribbonOffset(5, 8, 0.1), big = ribbonOffset(5, 8, 1);
+    expect(Math.hypot(big.y, big.z)).toBeGreaterThan(Math.hypot(small.y, small.z) + 0.5);
+    expect(Math.hypot(big.y, big.z)).toBeLessThanOrEqual(2);
   });
 });
 

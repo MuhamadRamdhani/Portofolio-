@@ -51,8 +51,9 @@ export function Year3D({ hover, onReady }: Props) {
         return mesh;
       });
 
+      const maxCommits = Math.max(...lanes.map((l) => l.commits));
       const ribbons = lanes.map((l, i) => {
-        const { y: oy, z: oz } = ribbonOffset(i, lanes.length);
+        const { y: oy, z: oz } = ribbonOffset(i, lanes.length, l.commits / maxCommits);
         const color = new THREE.Color(l.color);
         const parts = l.segs.map((s) => {
           const open = s.end === "open";

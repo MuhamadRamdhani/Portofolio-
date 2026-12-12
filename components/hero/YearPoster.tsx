@@ -7,11 +7,12 @@ export function YearPoster() {
   const W = 1350, H = 1000, mid = H / 2;
   const X = (t: number) => W / 2 + xOfTime(t, range) * 118;
   const Y = (oy: number) => mid - oy * 150;
+  const maxCommits = Math.max(...lanes.map((l) => l.commits));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       <path d={`M${X(range.t0) - 10} ${mid} H${X(range.t1) + 30}`} stroke="var(--spine)" strokeWidth="3" fill="none" />
       {lanes.map((l, i) => {
-        const { y } = ribbonOffset(i, lanes.length);
+        const { y } = ribbonOffset(i, lanes.length, l.commits / maxCommits);
         return l.segs.map((s, si) => {
           const open = s.end === "open";
           const a = X(toTime(s.start)), b = open ? X(range.t1) + 30 : Math.max(X(toTime(s.end)), a + 16);

@@ -4,10 +4,10 @@ export function xOfTime(t: number, range: { t0: number; t1: number }): number {
   return -5 + (10 * (t - range.t0)) / (range.t1 - range.t0);
 }
 
-// Lanes sit on a ring around the career spine; three radii keep neighbours apart
-export function ribbonOffset(index: number, count: number): { y: number; z: number } {
-  const a = (index / count) * Math.PI * 2 + 0.3;
-  const r = 1.05 + (index % 3) * 0.28;
+// Lanes fan out over the upper half around the career spine; weight (share of commits, 0..1) sets how far a lane stands out
+export function ribbonOffset(index: number, count: number, weight: number): { y: number; z: number } {
+  const a = Math.PI * (0.15 + (0.7 * index) / Math.max(1, count - 1));
+  const r = 0.75 + 1.2 * Math.sqrt(Math.min(1, Math.max(0, weight)));
   return { y: Math.sin(a) * r, z: Math.cos(a) * r };
 }
 
