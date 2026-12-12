@@ -94,8 +94,8 @@ export const dict: Record<Lang, Dict> = {
         title: "Client ticketing & knowledge base",
         branch: "feat/client-ticketing",
         status: "In use · Phase 2",
-        one: "Built the first version as an intern. A year later the client still runs on it, and I'm leading Phase 2.",
-        facts: [["Phase 1", "Dec 2025, as an intern"], ["Phase 2", "From Dec 2026, leading"], ["Quality", "CI, SonarQube, automated tests"]],
+        one: "Built the first version as an intern. A year later the client still runs on it, and I'm building Phase 2 on my own.",
+        facts: [["Phase 1", "Dec 2025, as an intern"], ["Phase 2", "From Dec 2026, on my own"], ["Quality", "CI, SonarQube, automated tests"]],
         stack: "Laravel · Next.js · GitHub Actions · SonarQube",
         detail: {
           context:
@@ -104,7 +104,7 @@ export const dict: Record<Lang, Dict> = {
             "Built the Laravel API and the Next.js client: tickets, assignment, internal notes, contract reminders and PDF export.",
             "Added a knowledge base that suggests articles while a ticket is being written.",
             "Set up CI, deployment and SonarQube analysis, and grew the automated test suite.",
-            "Now leading Phase 2, rolled out in waves.",
+            "Now building Phase 2 on my own, rolled out in waves.",
           ],
           result: [
             "Phase 1 shipped while I was an intern and is still in daily use a year later.",
@@ -350,8 +350,8 @@ export const dict: Record<Lang, Dict> = {
         title: "Ticketing & knowledge base klien",
         branch: "feat/client-ticketing",
         status: "Digunakan · Fase 2",
-        one: "Versi pertamanya saya bangun saat magang. Hingga kini klien masih menggunakannya, dan sekarang saya memimpin pengembangan Fase 2.",
-        facts: [["Fase 1", "Des 2025, saat magang"], ["Fase 2", "Memimpin sejak Des 2026"], ["Kualitas", "CI, SonarQube, test otomatis"]],
+        one: "Versi pertamanya saya bangun saat magang. Hingga kini klien masih menggunakannya, dan sekarang saya mengerjakan Fase 2 seorang diri.",
+        facts: [["Fase 1", "Des 2025, saat magang"], ["Fase 2", "Sejak Des 2026, seorang diri"], ["Kualitas", "CI, SonarQube, test otomatis"]],
         stack: "Laravel · Next.js · GitHub Actions · SonarQube",
         detail: {
           context:
@@ -360,7 +360,7 @@ export const dict: Record<Lang, Dict> = {
             "Membangun API Laravel dan client Next.js: tiket, penugasan, catatan internal, pengingat kontrak, dan export PDF.",
             "Menambahkan knowledge base yang menyarankan artikel saat tiket sedang ditulis.",
             "Menyiapkan CI, deployment, dan analisis SonarQube, serta menambah test otomatis.",
-            "Kini memimpin pengembangan Fase 2 yang dirilis secara bertahap.",
+            "Kini mengerjakan Fase 2 seorang diri, dirilis secara bertahap.",
           ],
           result: [
             "Fase 1 dirilis saat saya masih magang dan hingga kini masih digunakan setiap hari.",

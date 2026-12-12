@@ -88,3 +88,10 @@ describe("bilingual content", () => {
     expect(dict.id.story.diskominfoDid).toMatch(/Single Sign-On/);
   });
 });
+
+test("ticketing Phase 2 says solo work, not leading a team", () => {
+  const all = JSON.stringify([dict.en.lanes.ticketing, dict.id.lanes.ticketing, cv("en").experience[0], cv("id").experience[0]]) + readFileSync("docs/linkedin.md", "utf8");
+  expect(all).not.toMatch(/leading Phase 2|Leading Phase 2|memimpin|Memimpin/);
+  expect(dict.en.lanes.ticketing.one).toMatch(/on my own/);
+  expect(dict.id.lanes.ticketing.one).toMatch(/seorang diri/);
+});

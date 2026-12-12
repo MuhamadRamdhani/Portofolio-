@@ -30,7 +30,7 @@ Portfolio: https://muhamadramdhani.vercel.app
 - Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 - Delivered core features for a government ministry's public-service platform built on microservices.
 - Ran a national bank's payment-middleware upgrade and server migration up to production, and built its production alerting.
-- Leading Phase 2 of the client ticketing system I first built as an intern.
+- Building Phase 2 on my own of the client ticketing system I first built as an intern.
 
 Skills: Next.js · Fastify · Prisma · Docker · Grafana
 

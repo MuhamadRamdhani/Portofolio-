@@ -24,7 +24,7 @@ const copy = {
           "Built a creator-affiliate platform end-to-end with TikTok & Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.",
           "Delivered core features for a government ministry's public-service platform built on microservices.",
           "Ran a national bank's payment-middleware upgrade and server migration up to production, and built its production alerting.",
-          "Leading Phase 2 of the client ticketing system I first built as an intern.",
+          "Building Phase 2 on my own of the client ticketing system I first built as an intern.",
         ],
       },
       {
@@ -94,7 +94,7 @@ const copy = {
           "Membangun platform afiliasi kreator secara menyeluruh, termasuk integrasi TikTok dan Instagram serta perhitungan komisi otomatis berdasarkan jumlah view. Saat ini sudah di-deploy dan dalam tahap uji coba sebelum rilis.",
           "Mengembangkan fitur inti pada platform layanan publik sebuah kementerian berbasis arsitektur microservices.",
           "Menangani upgrade dan migrasi server middleware pembayaran sebuah bank nasional hingga tahap production, serta menyiapkan sistem alert untuk memantau layanan production.",
-          "Memimpin pengembangan Fase 2 sistem ticketing klien yang sebelumnya saya bangun saat magang.",
+          "Mengerjakan Fase 2 seorang diri untuk sistem ticketing klien yang sebelumnya saya bangun saat magang.",
         ],
       },
       {
