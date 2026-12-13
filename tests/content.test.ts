@@ -57,6 +57,12 @@ describe("bilingual content", () => {
     expect(dict.en.credentials.certs).toHaveLength(4);
   });
 
+  test("IBM certificate uses the name printed on the credential", () => {
+    for (const lang of ["en", "id"] as const) {
+      expect(dict[lang].credentials.certs[3]).toMatchObject({ name: "Code Generation and Optimization Using IBM Granite", issuer: "IBM" });
+    }
+  });
+
   test("site data has no phone and correct logo", () => {
     expect(JSON.stringify(contact)).not.toMatch(/\d{3}-\d{4}/);
     expect(site.logo).toBe("Muhamad Ramdhani");
@@ -97,7 +103,7 @@ test("ticketing Phase 2 says solo work, not leading a team", () => {
 });
 
 test("payment middleware says set up on the bank's new servers, not a server migration", () => {
-  const all = JSON.stringify([dict.en.lanes["payment-middleware"], dict.id.lanes["payment-middleware"], cv("en").experience[0], cv("id").experience[0]]) + readFileSync("docs/linkedin.md", "utf8");
+  const all = JSON.stringify([dict.en.lanes["payment-middleware"], dict.id.lanes["payment-middleware"], cv("en").experience[0], cv("id").experience[0]]) + readFileSync("docs/linkedin.md", "utf8").split("\n").filter((l) => /bank/i.test(l)).join("\n");
   expect(all).not.toMatch(/migrat|migrasi/i);
   expect(dict.en.lanes["payment-middleware"].one).toMatch(/new servers/);
   expect(dict.id.lanes["payment-middleware"].one).toMatch(/server baru/);

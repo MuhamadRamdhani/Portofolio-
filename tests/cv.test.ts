@@ -55,6 +55,6 @@ test("HackerRank JavaScript (Basic) is listed right after the Software Engineer 
   for (const lang of ["en", "id"] as const) {
     const certs = cv(lang).certifications;
     expect(certs[0]).toContain("BCC66E825044");
-    expect(certs[1]).toBe("JavaScript (Basic) · HackerRank · Dec 2026 · ID A882C0B560C7");
+    expect(certs[1]).toBe(`JavaScript (Basic) · HackerRank · ${lang === "en" ? "Dec" : "Des"} 2026 · ID A882C0B560C7`);
   }
 });
