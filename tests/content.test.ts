@@ -59,7 +59,7 @@ describe("bilingual content", () => {
 
   test("site data has no phone and correct logo", () => {
     expect(JSON.stringify(contact)).not.toMatch(/\d{3}-\d{4}/);
-    expect(site.logo).toBe("~/ramdhani");
+    expect(site.logo).toBe("Muhamad Ramdhani");
     expect(socials.github).toBe("https://github.com/MuhamadRamdhani");
   });
 

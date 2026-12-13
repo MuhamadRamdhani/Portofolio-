@@ -4,7 +4,7 @@
 // =============================================================================
 
 export const site = {
-  logo: "~/ramdhani",
+  logo: "Muhamad Ramdhani",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://muhamadramdhani.vercel.app",
   photo: "/FotoRamdhani.jpeg",
   cv: {
