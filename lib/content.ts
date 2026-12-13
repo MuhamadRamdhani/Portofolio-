@@ -20,7 +20,7 @@ export type LaneCopy = {
 
 export type Dict = {
   meta: { title: string; description: string };
-  top: { cmd: string; cv: string; lang: string };
+  top: { cv: string; lang: string };
   hero: {
     eyebrow: string;
     lines: [string, string, string];
@@ -61,7 +61,7 @@ export const dict: Record<Lang, Dict> = {
       description:
         "Full-stack developer who builds web platforms and runs them in production. Next.js, Node.js (Fastify), Laravel. Twelve months of real git history, drawn as a graph.",
     },
-    top: { cmd: "$ git log --graph --all", cv: "CV", lang: "Bahasa Indonesia" },
+    top: { cv: "CV", lang: "Bahasa Indonesia" },
     hero: {
       eyebrow: "full-stack developer · Bogor, Indonesia",
       lines: ["{total} commits.", "Every line", "is real."],
@@ -317,7 +317,7 @@ export const dict: Record<Lang, Dict> = {
       description:
         "Full-stack developer yang membangun platform web dan mengelolanya di production. Next.js, Node.js (Fastify), Laravel. Dua belas bulan riwayat git asli, ditampilkan dalam bentuk grafik.",
     },
-    top: { cmd: "$ git log --graph --all", cv: "CV", lang: "English" },
+    top: { cv: "CV", lang: "English" },
     hero: {
       eyebrow: "full-stack developer · Bogor, Indonesia",
       lines: ["{total} commit.", "Setiap garis", "itu nyata."],

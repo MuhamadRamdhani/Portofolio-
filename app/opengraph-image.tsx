@@ -12,10 +12,10 @@ export default function OgImage() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "64px 72px", background: "#0f1114", color: "#e9ebee", fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", fontSize: 24, color: "#6c7480" }}>~/ramdhani $ git log --graph --all</div>
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#e9ebee" }}>Muhamad Ramdhani</div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 40 }}>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 800, letterSpacing: -3 }}>{displayTotal(commitTotal())} commits.</div>
-          <div style={{ display: "flex", fontSize: 40, marginTop: 12, color: "#a6adb7" }}>Muhamad Ramdhani · Full-Stack Developer</div>
+          <div style={{ display: "flex", fontSize: 40, marginTop: 12, color: "#a6adb7" }}>Full-Stack Developer · muhamadramdhani.vercel.app</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", gap: 10 }}>
           {lanes.map((l, i) => (

@@ -108,3 +108,9 @@ test("payment middleware says set up on the bank's new servers, not a server mig
   expect(dict.en.lanes["payment-middleware"].one).toMatch(/new servers/);
   expect(dict.id.lanes["payment-middleware"].one).toMatch(/server baru/);
 });
+
+test("no git-command jargon in the top bar or the social preview card", () => {
+  const files = ["components/TopBar.tsx", "app/opengraph-image.tsx", "lib/content.ts"].map((f) => readFileSync(f, "utf8")).join("\n");
+  expect(files).not.toMatch(/git log/);
+  expect(readFileSync("app/opengraph-image.tsx", "utf8")).not.toMatch(/~\/ramdhani/);
+});

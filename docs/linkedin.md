@@ -8,10 +8,12 @@ Full-Stack Developer at PT Viriya Teknologi Data · Next.js, Node.js (Fastify), 
 
 ## About
 
-I'm a full-stack developer at PT Viriya Teknologi Data. I build web platforms end to end: the interface people use, the APIs and data behind it, the deployment, and the monitoring that tells me when something breaks.
+I take web platforms from an empty repository to production. One example: a multi-tenant SaaS aligned with ISO/IEC 19770-1, shipped in four months with 86% API test coverage.
 
-In the last twelve months that meant:
-• A multi-tenant IT asset management SaaS, aligned with ISO/IEC 19770-1, taken from an empty repository to production in four months, with 86% API test coverage.
+I'm a full-stack developer at PT Viriya Teknologi Data. I build end to end: the interface people use, the APIs and data behind it, the deployment, and the monitoring that tells me when something breaks.
+
+In the last twelve months that also meant:
+• A client ticketing and knowledge-base system I built as an intern, still in use and now in its second phase.
 • A creator-affiliate platform with TikTok and Instagram integrations and automated pay-per-view commissions; deployed and in pre-launch testing.
 • Core features for a government ministry's public-service platform built on microservices.
 • The upgrade of a national bank's payment middleware and its setup on the bank's new servers up to production, plus its production alerting.

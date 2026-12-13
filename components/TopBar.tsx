@@ -10,7 +10,6 @@ export function TopBar() {
     <header className="top gut">
       <div className="inner">
         <Link className="logo" href="/">{site.logo}</Link>
-        <span className="cmd">{t.top.cmd}</span>
         <button className="chip" type="button" onClick={toggle} aria-label={t.top.lang} data-testid="lang-toggle">
           {lang === "en" ? "ID" : "EN"}
         </button>
